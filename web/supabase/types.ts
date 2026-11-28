@@ -14,6 +14,27 @@ export type Database = {
   }
   public: {
     Tables: {
+      tone_history: {
+        Row: {
+          user_id: string
+          kind: string
+          key: string
+          value: Json
+          occurred_at: string
+          expires_at: string
+        }
+        Insert: {
+          user_id: string
+          kind: string
+          key: string
+          value: Json
+          occurred_at?: string
+          expires_at?: string
+        }
+        Update: { value?: Json; occurred_at?: string; expires_at?: string }
+        Relationships: []
+      }
+
       spotify_imports: {
         Row: {
           playlist_url: string

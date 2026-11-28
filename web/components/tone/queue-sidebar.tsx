@@ -1,6 +1,7 @@
 'use client'
 
 import { advancePriorityQueue, normalizeTiers } from '@/lib/tone/priority-queue'
+import { saveHistory } from '@/lib/tone/history-actions'
 import { useApp } from '@/app/tone/provider'
 import { useRef } from 'react'
 import YouTube from 'react-youtube'
@@ -33,6 +34,7 @@ export function QueueSidebar() {
   const { isMobile } = useSidebar()
   const track = state.currentTrack
   const restoredTrack = useRef(track)
+  const recordedTrack = useRef<string | null>(null)
   const tiers = normalizeTiers(
     state.queue.map(track => track.id),
     Object.fromEntries(
@@ -84,12 +86,37 @@ export function QueueSidebar() {
           const iframe = await event.target.getIframe()
           iframe.tabIndex = -1
         }}
-        onStateChange={event =>
+        onStateChange={event => {
+          if (event.data === 1 && track && recordedTrack.current !== track.id) {
+            recordedTrack.current = track.id
+            void saveHistory({ kind: 'track', track })
+              .then(result => {
+                if ('error' in result) {
+                  recordedTrack.current = null
+                  toast.error(result.error)
+                  return
+                }
+                setState(previous => ({
+                  ...previous,
+                  history: [
+                    result.entry,
+                    ...(previous.history ?? []).filter(
+                      entry =>
+                        !(entry.kind === 'track' && entry.key === track.id)
+                    ),
+                  ],
+                }))
+              })
+              .catch(() => {
+                recordedTrack.current = null
+                toast.error('Couldn’t save your listening history.')
+              })
+          }
           setState(previous => ({
             ...previous,
             playback: { ...previous.playback, playing: event.data === 1 },
           }))
-        }
+        }}
         onEnd={event => {
           if (!track) return
           if (state.repeatTrack) {

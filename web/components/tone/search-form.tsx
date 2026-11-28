@@ -14,6 +14,7 @@ import { Spinner } from '@/components/ui/spinner'
 import { Kbd, KbdGroup } from '@/components/ui/kbd'
 import { useSidebar } from '@/components/ui/sidebar'
 import { useApp } from '@/app/tone/provider'
+import { saveHistory } from '@/lib/tone/history-actions'
 import { searchTracks } from '@/lib/tone/search-actions'
 
 export function SearchForm() {
@@ -32,22 +33,52 @@ export function SearchForm() {
   })
   return (
     <form
+      id='tone-search'
       role='search'
       onSubmit={async event => {
         event.preventDefault()
         if (state.searchLoading || state.searchMoreLoading) return
-        const query = state.searchQuery.trim()
+        const submitter = (event.nativeEvent as SubmitEvent).submitter
+        const query = (
+          submitter instanceof HTMLButtonElement && submitter.name === 'query'
+            ? submitter.value
+            : state.searchQuery
+        ).trim()
         if (!query) {
           toast.error('Enter a song or artist.')
           return
         }
-        setState(previous => ({ ...previous, searchLoading: true }))
+        setState(previous => ({
+          ...previous,
+          searchLoading: true,
+          searchQuery: query,
+        }))
         try {
           const result = await searchTracks(query)
           if ('error' in result) {
             toast.error(result.error)
             return
           }
+          void saveHistory({ kind: 'search', query })
+            .then(saved => {
+              if ('error' in saved) {
+                toast.error(saved.error)
+                return
+              }
+              setState(previous => ({
+                ...previous,
+                history: [
+                  saved.entry,
+                  ...(previous.history ?? []).filter(
+                    entry =>
+                      !(
+                        entry.kind === 'search' && entry.key === saved.entry.key
+                      )
+                  ),
+                ],
+              }))
+            })
+            .catch(() => toast.error('Couldn’t save your search history.'))
           setState(previous => ({
             ...previous,
             searchResults: result.tracks,

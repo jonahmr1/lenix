@@ -4,12 +4,15 @@ import { useEffect, useRef } from 'react'
 import { toast } from 'sonner'
 import { useApp } from '@/app/tone/provider'
 import { Spinner } from '@/components/ui/spinner'
+import { Button } from '@/components/ui/button'
+import { ArrowLeftIcon } from '@phosphor-icons/react'
 import {
   Empty,
   EmptyHeader,
   EmptyTitle,
   EmptyDescription,
 } from '@/components/ui/empty'
+import { SearchHistory } from './search-history'
 import { TrackTable } from './track-table'
 import { searchTracks } from '@/lib/tone/search-actions'
 import { TrackMenu } from './track-menu'
@@ -86,9 +89,27 @@ export function SearchResults() {
   return (
     <>
       {state.searchResults !== null && !state.searchLoading && (
-        <h1 className='text-2xl font-semibold break-words md:text-3xl'>
-          Results for “{state.searchActiveQuery}”
-        </h1>
+        <div className='flex items-center gap-2'>
+          <Button
+            variant='ghost'
+            size='icon'
+            aria-label='Back to history'
+            onClick={() =>
+              setState(previous => ({
+                ...previous,
+                searchQuery: '',
+                searchActiveQuery: '',
+                searchResults: null,
+                searchNextPageToken: null,
+              }))
+            }
+          >
+            <ArrowLeftIcon />
+          </Button>
+          <h1 className='min-w-0 text-2xl font-semibold break-words md:text-3xl'>
+            Results for “{state.searchActiveQuery}”
+          </h1>
+        </div>
       )}
       {state.searchLoading ? (
         <div
@@ -105,18 +126,13 @@ export function SearchResults() {
             <TrackMenu track={track}>{row}</TrackMenu>
           )}
         />
+      ) : state.searchResults === null ? (
+        <SearchHistory />
       ) : (
         <Empty>
           <EmptyHeader>
-            <EmptyTitle>
-              {/* Show history */}
-              {state.searchResults ? 'No results found' : 'Find your music'}
-            </EmptyTitle>
-            <EmptyDescription>
-              {state.searchResults
-                ? 'Try another song or artist.'
-                : 'Search YouTube for a song or artist to get started.'}
-            </EmptyDescription>
+            <EmptyTitle>No results found</EmptyTitle>
+            <EmptyDescription>Try another song or artist.</EmptyDescription>
           </EmptyHeader>
         </Empty>
       )}

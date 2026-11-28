@@ -14,6 +14,7 @@ import { SidebarProvider } from '@/components/ui/sidebar'
 import { createClient } from '@/supabase/client'
 import { toast } from 'sonner'
 import { z } from 'zod'
+import { loadHistory, type HistoryEntry } from '@/lib/tone/history-actions'
 import { storage } from '@lenix/lenix'
 import type { SpotifyImportResult } from '@/lib/tone/spotify-actions'
 import type { YouTubePlayer } from 'react-youtube'
@@ -32,6 +33,7 @@ const playbackSchema = z.object({
 })
 
 interface AppState {
+  history: HistoryEntry[] | null
   trackTiers: Record<string, PriorityTier>
   player: YouTubePlayer | null
   playback: {
@@ -102,6 +104,7 @@ export function AppProvider({
   const initialCloud = useRef(cloudSession).current
   const pending = useRef<(() => void) | null>(null)
   const [state, setState] = useState<AppState>({
+    history: null,
     trackTiers,
     player: null,
     playback: {
@@ -173,6 +176,27 @@ export function AppProvider({
       sidebarsRestored: true,
     }))
   }, [key, initialCloud])
+
+  useEffect(() => {
+    let active = true
+    const refresh = async () => {
+      if (document.visibilityState === 'hidden') return
+      try {
+        const result = await loadHistory()
+        if (!active) return
+        if ('error' in result) { toast.error(result.error); setState(previous => ({ ...previous, history: previous.history ?? [] })); return }
+        setState(previous => ({ ...previous, history: result.entries }))
+      } catch { if (active) { toast.error('Couldn’t load your history.'); setState(previous => ({ ...previous, history: previous.history ?? [] })) } }
+    }
+    void refresh()
+    window.addEventListener('focus', refresh)
+    document.addEventListener('visibilitychange', refresh)
+    return () => {
+      active = false
+      window.removeEventListener('focus', refresh)
+      document.removeEventListener('visibilitychange', refresh)
+    }
+  }, [userId])
 
   const {currentTrack, queue, nextQueue, queueIndex, queuePlaylistId, repeatTrack, repeatQueue, sidebarsRestored} = state
   useEffect(() => {
