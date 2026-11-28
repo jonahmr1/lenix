@@ -1,6 +1,6 @@
 'use client'
 
-import Link from './navigation-link'
+import Link from 'next/link'
 import { resumeSpotifyMatches } from '@/lib/tone/spotify-import'
 import {
   CheckCircleIcon,

@@ -2,7 +2,7 @@
 
 import { useApp } from '@/app/tone/provider'
 import { AudioLines } from '@/components/animate-ui/icons/hugeicons/audio-lines'
-import Link from './navigation-link'
+import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import {
   ContextMenu,

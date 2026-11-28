@@ -1,6 +1,6 @@
 'use client'
 
-import Link from './navigation-link'
+import Link from 'next/link'
 import { createPriorityQueue, normalizeTiers } from '@/lib/tone/priority-queue'
 import { useEffect } from 'react'
 import { markPlaylistPlayed } from '@/lib/tone/playlist-actions'
