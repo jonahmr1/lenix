@@ -2,6 +2,8 @@
 
 import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
+import { CaretDownIcon } from '@phosphor-icons/react'
+import { Separator } from '@/components/ui/separator'
 import { createClient } from '@/supabase/client'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import {
@@ -25,6 +27,7 @@ export function AccountMenu({ account }: { account: Account }) {
   const router = useRouter()
   return (
     <SidebarFooter>
+      <Separator />
       <SidebarMenu className='not-typeset'>
         <SidebarMenuItem>
           <DropdownMenu>
@@ -37,6 +40,7 @@ export function AccountMenu({ account }: { account: Account }) {
                   </AvatarFallback>
                 </Avatar>
                 <span className='truncate'>{account.name}</span>
+                <CaretDownIcon className='ml-auto' aria-hidden='true' />
               </SidebarMenuButton>
             </DropdownMenuTrigger>
             <DropdownMenuContent side='top' align='start'>
