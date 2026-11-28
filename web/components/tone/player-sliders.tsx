@@ -60,24 +60,7 @@ export function VolumeControls() {
     </Button>
   )
   return (
-    <div className='flex items-center gap-2 sm:flex-1 sm:justify-end'>
-      {muteButton}
-      <Slider
-        className={`${isMobile ? 'min-w-0 flex-1' : 'w-24'} [&_[data-slot=slider-track]]:bg-muted-foreground/25`}
-        aria-label='Volume'
-        value={[playback.muted ? 0 : playback.volume]}
-        max={100}
-        step={1}
-        disabled={!player}
-        onValueChange={([volume]) => {
-          player?.unMute()
-          player?.setVolume(volume)
-          setState(previous => ({
-            ...previous,
-            playback: { ...previous.playback, volume, muted: false },
-          }))
-        }}
-      />
+    <div className='flex items-center gap-2 sm:justify-end'>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button
@@ -102,6 +85,23 @@ export function VolumeControls() {
           </DropdownMenuRadioGroup>
         </DropdownMenuContent>
       </DropdownMenu>
+      {muteButton}
+      <Slider
+        className={`${isMobile ? 'min-w-0 flex-1' : 'w-24'} [&_[data-slot=slider-track]]:bg-muted-foreground/25`}
+        aria-label='Volume'
+        value={[playback.muted ? 0 : playback.volume]}
+        max={100}
+        step={1}
+        disabled={!player}
+        onValueChange={([volume]) => {
+          player?.unMute()
+          player?.setVolume(volume)
+          setState(previous => ({
+            ...previous,
+            playback: { ...previous.playback, volume, muted: false },
+          }))
+        }}
+      />
     </div>
   )
 }

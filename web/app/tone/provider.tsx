@@ -19,6 +19,7 @@ import { storage } from '@lenix/lenix'
 import type { SpotifyImportResult } from '@/lib/tone/spotify-actions'
 import type { YouTubePlayer } from 'react-youtube'
 import type { PriorityTier } from '@/lib/tone/priority-queue'
+import type { Lyrics } from '@/lib/tone/lyrics'
 import type { SearchTrack } from '@/lib/tone/search-actions'
 
 const track = z.object({ id: z.string(), title: z.string(), channel: z.string(), duration: z.string() })
@@ -33,6 +34,8 @@ const playbackSchema = z.object({
 })
 
 interface AppState {
+  lyricsOpen: boolean
+  lyrics: (Lyrics & { id: string; status: 'loading' | 'ready' | 'error'; following: boolean }) | null
   history: HistoryEntry[] | null
   trackTiers: Record<string, PriorityTier>
   player: YouTubePlayer | null
@@ -104,6 +107,8 @@ export function AppProvider({
   const initialCloud = useRef(cloudSession).current
   const pending = useRef<(() => void) | null>(null)
   const [state, setState] = useState<AppState>({
+    lyricsOpen: false,
+    lyrics: null,
     history: null,
     trackTiers,
     player: null,

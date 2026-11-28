@@ -9,6 +9,7 @@ import { AppHeader } from '@/components/tone/app-header'
 import { PlaylistsSidebar } from '@/components/tone/playlists-sidebar'
 import { PlaylistActionDialog } from '@/components/tone/playlist-action-dialog'
 import { QueueSidebar } from '@/components/tone/queue-sidebar'
+import { ToneInsetContent } from '@/components/tone/lyrics-view'
 import { Player } from '@/components/tone/player'
 import { SidebarInset } from '@/components/ui/sidebar'
 
@@ -88,9 +89,7 @@ export default async function ToneLayout({
         <PlaylistActionDialog />
         <SidebarInset className='mx-0 min-h-0 min-w-0 overflow-hidden'>
           <AppHeader />
-          <div className='flex min-h-0 flex-1 flex-col overflow-y-auto'>
-            {children}
-          </div>
+          <ToneInsetContent>{children}</ToneInsetContent>
         </SidebarInset>
         <QueueSidebar />
       </div>

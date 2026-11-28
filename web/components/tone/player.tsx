@@ -17,6 +17,7 @@ import {
   DotsThreeIcon,
   LockSimpleIcon,
   MusicNotesIcon,
+  ArticleIcon,
   XIcon,
 } from '@phosphor-icons/react'
 import { PlayButton, PlayerControls } from './player-controls'
@@ -80,6 +81,25 @@ export function Player() {
     </TrackMenu>
   )
 
+  const lyricsButton = (
+    <Button
+      variant={state.lyricsOpen ? 'secondary' : 'ghost'}
+      size='icon'
+      aria-label='Lyrics'
+      aria-pressed={state.lyricsOpen}
+      disabled={!track}
+      onClick={() =>
+        setState(previous => ({
+          ...previous,
+          lyricsOpen: !previous.lyricsOpen,
+          playerExpanded: false,
+        }))
+      }
+    >
+      <ArticleIcon />
+    </Button>
+  )
+
   return isMobile || state.playerExpanded ? (
     <Drawer
       dismissible={!pocketActive}
@@ -118,6 +138,7 @@ export function Player() {
             </button>
           </DrawerTrigger>
           {trackMenuButton}
+          {lyricsButton}
           <PlayButton />
         </div>
         <Timeline />
@@ -182,6 +203,7 @@ export function Player() {
                   </p>
                 </div>
                 {trackMenuButton}
+                {lyricsButton}
               </div>
               <Timeline />
               <PlayerControls />
@@ -222,7 +244,10 @@ export function Player() {
         <PlayerControls />
         <Timeline />
       </div>
-      <VolumeControls />
+      <div className='flex flex-1 items-center justify-end gap-3'>
+        {lyricsButton}
+        <VolumeControls />
+      </div>
     </footer>
   )
 }
