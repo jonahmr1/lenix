@@ -1,5 +1,6 @@
 Add only what the current request requires. If something can be removed without affecting the requested result, leave it out.
 
+- Before writing custom logic, check existing project utilities and maintained libraries for supported functionality. Prefer their documented APIs over handwritten parsing, regex, validation, API requests, or interaction handling. Apply this throughout the codebase, not only UI. Keep custom logic only where existing tools don’t cover the requirement; don’t add a dependency unless it meaningfully simplifies the implementation.
 - Never modify existing component implementations in `components/ui/`. Adding unmodified official shadcn components when needed is allowed, as is staging and committing those additions. Use their public props and composition, and keep app-specific behavior outside that directory.
 - Consult the official shadcn MCP before implementing UI. Prefer existing components and their documented composition and defaults. If MCP is unavailable, consult the official documentation and installed component source.
 - Start with the existing components' documented composition, props, and defaults. Use their built-in layout and behavior before introducing custom controls, state wiring, or CSS overrides.
