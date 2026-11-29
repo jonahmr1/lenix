@@ -72,21 +72,18 @@ export function QueueSidebar() {
             disablekb: 1,
           },
         }}
-        onReady={async event => {
+        onReady={event => {
           if (track && track.id === restoredTrack.current?.id)
             event.target.cueVideoById({
               videoId: track.id,
               startSeconds: state.playback.time,
             })
           else if (track) event.target.loadVideoById(track.id)
-          await event.target.setVolume(state.playback.volume)
-          await (state.playback.muted
-            ? event.target.mute()
-            : event.target.unMute())
-          await event.target.setPlaybackRate(state.playback.rate)
+          event.target.setVolume(state.playback.volume)
+          if (state.playback.muted) event.target.mute()
+          else event.target.unMute()
+          event.target.setPlaybackRate(state.playback.rate)
           setState(previous => ({ ...previous, player: event.target }))
-          const iframe = await event.target.getIframe()
-          iframe.tabIndex = -1
         }}
         onStateChange={event => {
           if (event.data === 1) failedTracks.current.clear()
