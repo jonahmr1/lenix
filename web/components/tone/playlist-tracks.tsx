@@ -87,6 +87,7 @@ export function PlaylistTracks({
               queueIndex: 0,
               queuePlaylistId: playlist.id,
               currentTrack: queue[0],
+              pendingSearchPlay: null,
             }))
             void markPlaylistPlayed(playlist.id)
               .then(saved => {

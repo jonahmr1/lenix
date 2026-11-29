@@ -76,6 +76,7 @@ export function advancePriorityQueue(state: {
     queue,
     queueIndex,
     currentTrack: queue[queueIndex],
+    pendingSearchPlay: null,
     nextQueue: wraps
       ? createPriorityQueue(
           queue,

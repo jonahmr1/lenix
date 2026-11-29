@@ -103,7 +103,9 @@ export function TrackTable({
   tiers,
   renderMenu,
   playlistId,
+  recordSearchPlay = false,
 }: {
+  recordSearchPlay?: boolean
   tracks: SearchTrack[]
   tiers?: Record<string, number>
   playlistId?: string
@@ -177,7 +179,11 @@ export function TrackTable({
               const track = row.original
               const play = () => {
                 state.player?.loadVideoById(track.id)
-                setState(previous => ({ ...previous, currentTrack: track }))
+                setState(previous => ({
+                  ...previous,
+                  currentTrack: track,
+                  pendingSearchPlay: recordSearchPlay ? track.id : null,
+                }))
               }
               return (
                 <Fragment key={row.id}>

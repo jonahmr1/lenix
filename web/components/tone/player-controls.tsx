@@ -99,6 +99,7 @@ export function PlayerControls() {
             ...previous,
             queueIndex: previousIndex,
             currentTrack: previousTrack,
+            pendingSearchPlay: null,
           }))
         }}
       >

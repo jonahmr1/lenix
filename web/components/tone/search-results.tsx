@@ -122,6 +122,7 @@ export function SearchResults() {
       ) : state.searchResults?.length ? (
         <TrackTable
           tracks={state.searchResults}
+          recordSearchPlay
           renderMenu={(track, row) => (
             <TrackMenu track={track}>{row}</TrackMenu>
           )}

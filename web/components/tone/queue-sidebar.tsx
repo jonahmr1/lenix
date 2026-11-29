@@ -34,7 +34,6 @@ export function QueueSidebar() {
   const { isMobile } = useSidebar()
   const track = state.currentTrack
   const restoredTrack = useRef(track)
-  const recordedTrack = useRef<string | null>(null)
   const tiers = normalizeTiers(
     state.queue.map(track => track.id),
     Object.fromEntries(
@@ -87,12 +86,11 @@ export function QueueSidebar() {
           iframe.tabIndex = -1
         }}
         onStateChange={event => {
-          if (event.data === 1 && track && recordedTrack.current !== track.id) {
-            recordedTrack.current = track.id
+          if (event.data === 1 && track && state.pendingSearchPlay === track.id) {
+            setState(previous => ({ ...previous, pendingSearchPlay: null }))
             void saveHistory({ kind: 'track', track })
               .then(result => {
                 if ('error' in result) {
-                  recordedTrack.current = null
                   toast.error(result.error)
                   return
                 }
@@ -108,7 +106,6 @@ export function QueueSidebar() {
                 }))
               })
               .catch(() => {
-                recordedTrack.current = null
                 toast.error('Couldn’t save your listening history.')
               })
           }
