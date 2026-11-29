@@ -14,6 +14,45 @@ export type Database = {
   }
   public: {
     Tables: {
+      portfolio: {
+        Row: {
+          id: number
+          name: string
+          role: string
+          headline: string
+          availability: string
+          bio: string
+          ambition: string
+          interests: string[]
+          approach: Json
+          projects: Json
+        }
+        Insert: {
+          id?: number
+          name: string
+          role: string
+          headline: string
+          availability: string
+          bio: string
+          ambition: string
+          interests: string[]
+          approach: Json
+          projects: Json
+        }
+        Update: {
+          id?: number
+          name?: string
+          role?: string
+          headline?: string
+          availability?: string
+          bio?: string
+          ambition?: string
+          interests?: string[]
+          approach?: Json
+          projects?: Json
+        }
+        Relationships: []
+      }
       tone_history: {
         Row: {
           user_id: string
