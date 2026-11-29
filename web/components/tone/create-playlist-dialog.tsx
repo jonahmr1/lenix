@@ -34,7 +34,8 @@ export function CreatePlaylistDialog() {
             event.preventDefault()
             if (state.playlistSaving) return
             const form = event.currentTarget
-            const name = String(new FormData(form).get('name') ?? '').trim()
+            const formData = new FormData(form)
+            const name = String(formData.get('name') ?? '').trim()
             if (!name) {
               toast.error('Enter a playlist name.')
               return
@@ -43,33 +44,26 @@ export function CreatePlaylistDialog() {
               ...previous,
               playlistSaving: true,
             }))
-            let result
             try {
-              result = await createPlaylist(new FormData(form))
+              const result = await createPlaylist(formData)
+              if ('error' in result) {
+                toast.error(result.error)
+                return
+              }
+              setState(previous => ({
+                ...previous,
+                playlists: [
+                  ...previous.playlists,
+                  { id: result.id, name, tracks: [] },
+                ],
+                newPlaylistOpen: false,
+              }))
+              form.reset()
             } catch {
               toast.error('Couldn’t create your playlist. Please try again.')
-              setState(previous => ({
-                ...previous,
-                playlistSaving: false,
-              }))
-              return
+            } finally {
+              setState(previous => ({ ...previous, playlistSaving: false }))
             }
-            if ('error' in result) {
-              toast.error(result.error)
-              setState(previous => ({
-                ...previous,
-                playlistSaving: false,
-              }))
-              return
-            }
-            const playlist = { id: result.id, name, tracks: [] }
-            setState(previous => ({
-              ...previous,
-              playlists: [...previous.playlists, playlist],
-              newPlaylistOpen: false,
-              playlistSaving: false,
-            }))
-            form.reset()
           }}
         >
           <Field>

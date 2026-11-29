@@ -22,20 +22,39 @@ import type { PriorityTier } from '@/lib/tone/priority-queue'
 import type { Lyrics } from '@/lib/tone/lyrics'
 import type { SearchTrack } from '@/lib/tone/search-actions'
 
-const track = z.object({ id: z.string(), title: z.string(), channel: z.string(), duration: z.string() })
+const track = z.object({
+  id: z.string(),
+  title: z.string(),
+  channel: z.string(),
+  duration: z.string(),
+})
 const sessionSchema = z.object({
-  currentTrack: track.nullable(), queue: z.array(track), nextQueue: z.array(track),
-  queueIndex: z.int(), queuePlaylistId: z.string().nullable(),
-  repeatTrack: z.boolean(), repeatQueue: z.boolean(),
+  currentTrack: track.nullable(),
+  queue: z.array(track),
+  nextQueue: z.array(track),
+  queueIndex: z.int(),
+  queuePlaylistId: z.string().nullable(),
+  repeatTrack: z.boolean(),
+  repeatQueue: z.boolean(),
 })
 const playbackSchema = z.object({
-  id: z.string().nullable(), time: z.number().nonnegative(), duration: z.number().nonnegative(),
-  volume: z.number().min(0).max(100), muted: z.boolean(), rate: z.number().positive(),
+  id: z.string().nullable(),
+  time: z.number().nonnegative(),
+  duration: z.number().nonnegative(),
+  volume: z.number().min(0).max(100),
+  muted: z.boolean(),
+  rate: z.number().positive(),
 })
 
 interface AppState {
   lyricsOpen: boolean
-  lyrics: (Lyrics & { id: string; status: 'loading' | 'ready' | 'error'; following: boolean }) | null
+  lyrics:
+    | (Lyrics & {
+        id: string
+        status: 'loading' | 'ready' | 'error'
+        following: boolean
+      })
+    | null
   history: HistoryEntry[] | null
   pendingPlaylistPlay: string | null
   pendingSearchPlay: string | null
@@ -80,7 +99,7 @@ interface AppState {
   playlistsOpen: boolean
   sidebarsRestored: boolean
   queueOpen: boolean
-  pocketMode: "locked" | "unlock" | null
+  pocketMode: 'locked' | 'unlock' | null
   playerExpanded: boolean
   queueMobileOpen: boolean
 }
@@ -167,19 +186,35 @@ export function AppProvider({
         storage.get<Record<string, boolean>, string>('tone.queueOpen') !==
         'false'
     } catch {}
-    let session: z.infer<typeof sessionSchema> | undefined, playback: z.infer<typeof playbackSchema> | undefined
+    let session: z.infer<typeof sessionSchema> | undefined,
+      playback: z.infer<typeof playbackSchema> | undefined
     try {
-      session = sessionSchema.safeParse(JSON.parse(localStorage.getItem(key) ?? 'null')).data
-      playback = playbackSchema.safeParse(JSON.parse(localStorage.getItem(key + '.playback') ?? 'null')).data
+      session = sessionSchema.safeParse(
+        JSON.parse(localStorage.getItem(key) ?? 'null')
+      ).data
+      playback = playbackSchema.safeParse(
+        JSON.parse(localStorage.getItem(key + '.playback') ?? 'null')
+      ).data
     } catch {}
-    const remote = sessionSchema.extend({time: z.number(), duration: z.number()}).safeParse(initialCloud).data
-    if (initialCloud === undefined) toast.error('Couldn’t load your synced player session.')
+    const remote = sessionSchema
+      .extend({ time: z.number(), duration: z.number() })
+      .safeParse(initialCloud).data
+    if (initialCloud === undefined)
+      toast.error('Couldn’t load your synced player session.')
     const saved = playback
-    const position = remote ?? (saved?.id === session?.currentTrack?.id ? saved : undefined)
+    const position =
+      remote ?? (saved?.id === session?.currentTrack?.id ? saved : undefined)
     setState(previous => ({
       ...previous,
       ...(remote ?? session),
-      playback: { ...previous.playback, volume: saved?.volume ?? 100, muted: saved?.muted ?? false, rate: saved?.rate ?? 1, time: position?.time ?? 0, duration: position?.duration ?? 0 },
+      playback: {
+        ...previous.playback,
+        volume: saved?.volume ?? 100,
+        muted: saved?.muted ?? false,
+        rate: saved?.rate ?? 1,
+        time: position?.time ?? 0,
+        duration: position?.duration ?? 0,
+      },
       playlistsOpen,
       queueOpen,
       sidebarsRestored: true,
@@ -193,9 +228,21 @@ export function AppProvider({
       try {
         const result = await loadHistory()
         if (!active) return
-        if ('error' in result) { toast.error(result.error); setState(previous => ({ ...previous, history: previous.history ?? [] })); return }
+        if ('error' in result) throw new Error(result.error)
         setState(previous => ({ ...previous, history: result.entries }))
-      } catch { if (active) { toast.error('Couldn’t load your history.'); setState(previous => ({ ...previous, history: previous.history ?? [] })) } }
+      } catch (error) {
+        if (active) {
+          toast.error(
+            error instanceof Error
+              ? error.message
+              : 'Couldn’t load your history.'
+          )
+          setState(previous => ({
+            ...previous,
+            history: previous.history ?? [],
+          }))
+        }
+      }
     }
     void refresh()
     window.addEventListener('focus', refresh)
@@ -207,43 +254,118 @@ export function AppProvider({
     }
   }, [userId])
 
-  const {currentTrack, queue, nextQueue, queueIndex, queuePlaylistId, repeatTrack, repeatQueue, sidebarsRestored} = state
+  const {
+    currentTrack,
+    queue,
+    nextQueue,
+    queueIndex,
+    queuePlaylistId,
+    repeatTrack,
+    repeatQueue,
+    sidebarsRestored,
+  } = state
   useEffect(() => {
     if (!sidebarsRestored) return
     try {
-      localStorage.setItem(key, JSON.stringify({currentTrack, queue, nextQueue, queueIndex, queuePlaylistId, repeatTrack, repeatQueue}))
+      localStorage.setItem(
+        key,
+        JSON.stringify({
+          currentTrack,
+          queue,
+          nextQueue,
+          queueIndex,
+          queuePlaylistId,
+          repeatTrack,
+          repeatQueue,
+        })
+      )
     } catch {}
-  }, [key, sidebarsRestored, currentTrack, queue, nextQueue, queueIndex, queuePlaylistId, repeatTrack, repeatQueue])
+  }, [
+    key,
+    sidebarsRestored,
+    currentTrack,
+    queue,
+    nextQueue,
+    queueIndex,
+    queuePlaylistId,
+    repeatTrack,
+    repeatQueue,
+  ])
 
-  const {time, duration, volume, muted, rate} = state.playback
+  const { time, duration, volume, muted, rate } = state.playback
   const lastSnapshot = useRef('')
   const lastWrite = useRef(0)
   const reportedError = useRef(false)
   useEffect(() => {
     if (!sidebarsRestored || initialCloud === undefined || !currentTrack) return
-    const session = {currentTrack, queue, nextQueue, queueIndex, queuePlaylistId, repeatQueue, repeatTrack, time, duration}
-    const signature = JSON.stringify(session)
+    const session = {
+      currentTrack,
+      queue,
+      nextQueue,
+      queueIndex,
+      queuePlaylistId,
+      repeatQueue,
+      repeatTrack,
+      time,
+      duration,
+    }
+    const signature = JSON.stringify({
+      session,
+      playing: state.playback.playing,
+    })
     if (signature === lastSnapshot.current) return
     const first = !lastSnapshot.current
     lastSnapshot.current = signature
-    if (first && (initialCloud || !currentTrack)) return
+    if (first && initialCloud) return
     const saved_at = new Date().toISOString()
     const save = () => {
       pending.current = null
       lastWrite.current = Date.now()
-      void createClient().from('player').upsert({ id: userId, video_id: currentTrack.id, time: Math.floor(time), playing: state.playback.playing, session: JSON.parse(signature), saved_at }).then(({error}) => {
-        if (error && !reportedError.current) toast.error('Couldn’t sync your player session.')
-        reportedError.current = Boolean(error)
-      })
+      void createClient()
+        .from('player')
+        .upsert({
+          id: userId,
+          video_id: currentTrack.id,
+          time: Math.floor(time),
+          playing: state.playback.playing,
+          session,
+          saved_at,
+        })
+        .then(({ error }) => {
+          if (error && !reportedError.current)
+            toast.error('Couldn’t sync your player session.')
+          reportedError.current = Boolean(error)
+        })
     }
     pending.current = save
-    const timer = window.setTimeout(save, state.playback.playing ? Math.max(0, 5000 - (Date.now() - lastWrite.current)) : 0)
+    const timer = window.setTimeout(
+      save,
+      state.playback.playing
+        ? Math.max(0, 5000 - (Date.now() - lastWrite.current))
+        : 0
+    )
     return () => window.clearTimeout(timer)
-  }, [sidebarsRestored, initialCloud, userId, currentTrack, queue, nextQueue, queueIndex, queuePlaylistId, repeatQueue, repeatTrack, time, duration, state.playback.playing])
+  }, [
+    sidebarsRestored,
+    initialCloud,
+    userId,
+    currentTrack,
+    queue,
+    nextQueue,
+    queueIndex,
+    queuePlaylistId,
+    repeatQueue,
+    repeatTrack,
+    time,
+    duration,
+    state.playback.playing,
+  ])
 
   useEffect(() => {
     const flush = () => pending.current?.()
-    const hidden = () => { if (document.visibilityState === 'hidden') flush() }
+    const hidden = () => {
+      if (document.visibilityState === 'hidden') flush()
+    }
     document.addEventListener('visibilitychange', hidden)
     window.addEventListener('pagehide', flush)
     return () => {
@@ -256,14 +378,43 @@ export function AppProvider({
     if (!sidebarsRestored) return
     const save = () => {
       try {
-        const live = state.player as unknown as {getVideoData(): {video_id?: string}, getPlayerState(): number, getCurrentTime(): number} | null
-        localStorage.setItem(key + '.playback', JSON.stringify({id: currentTrack?.id ?? null, time: live && live.getVideoData()?.video_id === currentTrack?.id && live.getPlayerState() !== 5 ? live.getCurrentTime() : time, duration, volume, muted, rate}))
+        const live = state.player as unknown as {
+          getVideoData(): { video_id?: string }
+          getPlayerState(): number
+          getCurrentTime(): number
+        } | null
+        localStorage.setItem(
+          key + '.playback',
+          JSON.stringify({
+            id: currentTrack?.id ?? null,
+            time:
+              live &&
+              live.getVideoData()?.video_id === currentTrack?.id &&
+              live.getPlayerState() !== 5
+                ? live.getCurrentTime()
+                : time,
+            duration,
+            volume,
+            muted,
+            rate,
+          })
+        )
       } catch {}
     }
     save()
     window.addEventListener('pagehide', save)
     return () => window.removeEventListener('pagehide', save)
-  }, [key, sidebarsRestored, currentTrack, state.player, time, duration, volume, muted, rate])
+  }, [
+    key,
+    sidebarsRestored,
+    currentTrack,
+    state.player,
+    time,
+    duration,
+    volume,
+    muted,
+    rate,
+  ])
 
   useEffect(() => {
     if (!state.sidebarsRestored) return

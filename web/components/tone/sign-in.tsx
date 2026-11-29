@@ -29,17 +29,13 @@ const features = [
   },
 ]
 
-export function SignIn({ initialMessage }: { initialMessage: string | null }) {
+export function SignIn() {
   return (
     <main className='not-typeset dark h-screen max-h-screen overflow-y-auto bg-[#0c0c0c] text-foreground'>
       <div className='@container mx-auto w-full max-w-[min(1536px,calc((100vh_-_4.5rem)*1.61))] px-5 sm:px-8'>
         <header className='flex min-h-18 items-center justify-between gap-3 border-b border-white/40'>
           <p className='font-heading text-2xl font-semibold'>Tonelix</p>
-          <AuthControls
-            account={null}
-            initialMessage={initialMessage}
-            compact
-          />
+          <AuthControls />
         </header>
         <div className='grid gap-8 py-6 @min-[800px]:grid-cols-[1fr_2.2fr]'>
           <section aria-labelledby='welcome-heading' className='pt-3'>

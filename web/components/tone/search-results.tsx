@@ -15,7 +15,6 @@ import {
 import { SearchHistory } from './search-history'
 import { TrackTable } from './track-table'
 import { searchTracks } from '@/lib/tone/search-actions'
-import { TrackMenu } from './track-menu'
 
 export function SearchResults() {
   const { state, setState } = useApp()
@@ -120,13 +119,7 @@ export function SearchResults() {
           Searching YouTube…
         </div>
       ) : state.searchResults?.length ? (
-        <TrackTable
-          tracks={state.searchResults}
-          recordSearchPlay
-          renderMenu={(track, row) => (
-            <TrackMenu track={track}>{row}</TrackMenu>
-          )}
-        />
+        <TrackTable tracks={state.searchResults} recordSearchPlay />
       ) : state.searchResults === null ? (
         <SearchHistory />
       ) : (

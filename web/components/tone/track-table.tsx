@@ -1,6 +1,6 @@
 'use client'
 
-import { Fragment, type ReactElement, type ReactNode } from 'react'
+import { Fragment } from 'react'
 import {
   columnFilteringFeature,
   columnVisibilityFeature,
@@ -101,7 +101,6 @@ const columns = columnHelper.columns([
 export function TrackTable({
   tracks,
   tiers,
-  renderMenu,
   playlistId,
   recordSearchPlay = false,
 }: {
@@ -109,7 +108,6 @@ export function TrackTable({
   tracks: SearchTrack[]
   tiers?: Record<string, number>
   playlistId?: string
-  renderMenu: (track: SearchTrack, row: ReactElement) => ReactNode
 }) {
   const { state, setState } = useApp()
   const table = useTable({
@@ -128,7 +126,7 @@ export function TrackTable({
   return (
     <div className='w-full'>
       {tiers && (
-        <div className='flex items-center py-4 gap-2'>
+        <div className='flex items-center gap-2 py-4'>
           <Input
             placeholder='Filter tracks...'
             value={(table.getColumn('title')?.getFilterValue() as string) ?? ''}
@@ -155,7 +153,12 @@ export function TrackTable({
             {table.getHeaderGroups().map(group => (
               <TableRow key={group.id}>
                 {group.headers.map(header => (
-                  <TableHead key={header.id} className={header.column.id === 'select' ? 'w-10' : undefined}>
+                  <TableHead
+                    key={header.id}
+                    className={
+                      header.column.id === 'select' ? 'w-10' : undefined
+                    }
+                  >
                     {header.isPlaceholder ? null : (
                       <table.FlexRender header={header} />
                     )}
@@ -199,8 +202,7 @@ export function TrackTable({
                         </TableHead>
                       </TableRow>
                     )}
-                  {renderMenu(
-                    track,
+                  <TrackMenu track={track} playlistId={playlistId}>
                     <TableRow
                       tabIndex={0}
                       aria-label={`Play ${track.title}`}
@@ -220,7 +222,7 @@ export function TrackTable({
                         </TableCell>
                       ))}
                     </TableRow>
-                  )}
+                  </TrackMenu>
                 </Fragment>
               )
             })}

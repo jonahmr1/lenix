@@ -1,6 +1,5 @@
 'use client'
 
-import { useEffect } from 'react'
 import { useApp } from '@/app/tone/provider'
 import { Button } from '@/components/ui/button'
 import { useSidebar } from '@/components/ui/sidebar'
@@ -27,47 +26,8 @@ import { PocketMode } from './pocket-mode'
 export function Player() {
   const { state, setState } = useApp()
   const { isMobile } = useSidebar()
-  const { currentTrack: track, player } = state
+  const track = state.currentTrack
   const pocketActive = state.pocketMode !== null
-  useEffect(() => {
-    if (!player) return
-    let cancelled = false
-    const timer = window.setInterval(async () => {
-      try {
-        const [time, duration, volume, muted, rate, rates, playerState] =
-          await Promise.all([
-            player.getCurrentTime(),
-            player.getDuration(),
-            player.getVolume(),
-            player.isMuted(),
-            player.getPlaybackRate(),
-            player.getAvailablePlaybackRates(),
-            player.getPlayerState(),
-          ])
-        if (!cancelled)
-          setState(previous => ({
-            ...previous,
-            playback: {
-              ...previous.playback,
-              time:
-                playerState === 5 || playerState === -1
-                  ? previous.playback.time
-                  : (time ?? previous.playback.time),
-              duration: duration || previous.playback.duration,
-              volume: volume ?? previous.playback.volume,
-              muted: muted ?? previous.playback.muted,
-              rate: rate || previous.playback.rate,
-              rates: rates?.length ? [...rates] : previous.playback.rates,
-            },
-          }))
-      } catch {}
-    }, 500)
-    return () => {
-      cancelled = true
-      window.clearInterval(timer)
-    }
-  }, [player, setState])
-
   const trackMenuButton = track && (
     <TrackMenu track={track} playlistId={state.queuePlaylistId} dropdown>
       <Button

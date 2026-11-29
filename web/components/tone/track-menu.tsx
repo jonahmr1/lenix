@@ -13,9 +13,9 @@ import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
 } from '@/components/ui/dropdown-menu'
-import type { ReactNode } from 'react'
+import { useMemo, type ReactNode } from 'react'
 import { toast } from 'sonner'
-import { normalizeTiers } from '@/lib/tone/priority-queue'
+import { getPlaylistTiers } from '@/lib/tone/priority-queue'
 import { setTrackTier } from '@/lib/tone/tier-actions'
 import { setTrackInPlaylist } from '@/lib/tone/track-actions'
 import { SparkleIcon, PlusIcon, MinusIcon } from '@phosphor-icons/react'
@@ -74,14 +74,10 @@ export function TrackMenu({
       tracks.length > 0 &&
       tracks.every(track => item.tracks.includes(track.id))
   )
-  const tiers = normalizeTiers(
-    playlist?.tracks ?? [],
-    Object.fromEntries(
-      (playlist?.tracks ?? []).map(id => [
-        id,
-        state.trackTiers[`${playlistId}:${id}`] ?? 1,
-      ])
-    )
+  const tiers = useMemo(
+    () =>
+      getPlaylistTiers(playlist?.tracks ?? [], playlist?.id, state.trackTiers),
+    [playlist, state.trackTiers]
   )
   const tierCount = Math.max(0, ...Object.values(tiers))
   async function changeTier(target: number | 'ascend' | 'descend') {

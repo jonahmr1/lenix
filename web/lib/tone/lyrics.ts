@@ -41,11 +41,13 @@ export function selectLyrics(
   signature: { title: string; artist: string },
   duration: number
 ): Lyrics {
+  const title = normalize(signature.title)
+  const artist = normalize(signature.artist)
   const match = records
     .filter(
       record =>
-        normalize(record.trackName) === normalize(signature.title) &&
-        normalize(record.artistName) === normalize(signature.artist)
+        normalize(record.trackName) === title &&
+        normalize(record.artistName) === artist
     )
     .sort(
       (a, b) =>

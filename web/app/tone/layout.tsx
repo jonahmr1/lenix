@@ -10,6 +10,7 @@ import { PlaylistsSidebar } from '@/components/tone/playlists-sidebar'
 import { PlaylistActionDialog } from '@/components/tone/playlist-action-dialog'
 import { QueueSidebar } from '@/components/tone/queue-sidebar'
 import { ToneInsetContent } from '@/components/tone/lyrics-view'
+import { YouTubePlayer } from '@/components/tone/youtube-player'
 import { Player } from '@/components/tone/player'
 import { SidebarInset } from '@/components/ui/sidebar'
 
@@ -28,7 +29,7 @@ export default async function ToneLayout({
   const {
     data: { user },
   } = await supabase.auth.getUser()
-  if (!user) return <SignIn initialMessage={null} />
+  if (!user) return <SignIn />
 
   const { data: playlists, error } = await supabase
     .from('playlists')
@@ -59,8 +60,17 @@ export default async function ToneLayout({
   let cloudSession = playerSession?.session ?? null
   if (!cloudSession && playerSession?.video_id) {
     const [currentTrack] = await getTrackDetails([playerSession.video_id])
-    cloudSession = { currentTrack: { ...currentTrack }, time: playerSession.time, duration: 0,
-      queue: [], nextQueue: [], queueIndex: -1, queuePlaylistId: null, repeatTrack: false, repeatQueue: false }
+    cloudSession = {
+      currentTrack: { ...currentTrack },
+      time: playerSession.time,
+      duration: 0,
+      queue: [],
+      nextQueue: [],
+      queueIndex: -1,
+      queuePlaylistId: null,
+      repeatTrack: false,
+      repeatQueue: false,
+    }
   }
   const trackTiers = Object.fromEntries(
     (playlists ?? []).flatMap(playlist =>
@@ -93,6 +103,7 @@ export default async function ToneLayout({
         </SidebarInset>
         <QueueSidebar />
       </div>
+      <YouTubePlayer />
       <Player />
     </AppProvider>
   )

@@ -1,13 +1,15 @@
 'use client'
 
 import Link from 'next/link'
-import { createPriorityQueue, normalizeTiers } from '@/lib/tone/priority-queue'
-import { useCallback, useEffect, useRef } from 'react'
+import {
+  createPriorityQueue,
+  getPlaylistTiers,
+} from '@/lib/tone/priority-queue'
+import { useCallback, useEffect, useMemo, useRef } from 'react'
 import { markPlaylistPlayed } from '@/lib/tone/playlist-actions'
 import { toast } from 'sonner'
 import type { SearchTrack } from '@/lib/tone/search-actions'
 import { TrackTable } from './track-table'
-import { TrackMenu } from './track-menu'
 import {
   Empty,
   EmptyHeader,
@@ -34,18 +36,17 @@ export function PlaylistTracks({
   useEffect(() => {
     if (error) toast.error(error)
   }, [error])
-  const tiers = normalizeTiers(
-    playlist?.tracks ?? [],
-    Object.fromEntries(
-      (playlist?.tracks ?? []).map(id => [
-        id,
-        state.trackTiers[`${playlist?.id}:${id}`] ?? 1,
-      ])
-    )
+  const tiers = useMemo(
+    () =>
+      getPlaylistTiers(playlist?.tracks ?? [], playlist?.id, state.trackTiers),
+    [playlist, state.trackTiers]
   )
-  const visibleTracks = tracks
-    .filter(track => playlist?.tracks.includes(track.id))
-    .sort((a, b) => tiers[a.id] - tiers[b.id])
+  const visibleTracks = useMemo(() => {
+    const ids = new Set(playlist?.tracks)
+    return tracks
+      .filter(track => ids.has(track.id))
+      .sort((a, b) => tiers[a.id] - tiers[b.id])
+  }, [tracks, playlist, tiers])
 
   const playPlaylist = useCallback(() => {
     if (!playlist || !visibleTracks.length) return
@@ -131,11 +132,6 @@ export function PlaylistTracks({
           tracks={visibleTracks}
           playlistId={playlist.id}
           tiers={tiers}
-          renderMenu={(track, row) => (
-            <TrackMenu track={track} playlistId={playlist.id}>
-              {row}
-            </TrackMenu>
-          )}
         />
       ) : (
         !error && (

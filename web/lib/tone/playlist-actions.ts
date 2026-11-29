@@ -8,9 +8,8 @@ import { createClient } from '@/supabase/server'
 export async function createPlaylist(
   formData: FormData
 ): Promise<{ id: string } | { error: string }> {
-  const value = formData.get('name')
-  const name = typeof value === 'string' ? value.trim() : ''
-  if (!playlistNameSchema.safeParse(name).success) {
+  const name = playlistNameSchema.safeParse(formData.get('name'))
+  if (!name.success) {
     return { error: 'Enter a playlist name.' }
   }
 
@@ -25,7 +24,7 @@ export async function createPlaylist(
 
     const { data, error } = await supabase
       .from('playlists')
-      .insert({ label: name, tracks: [], user_id: user.id })
+      .insert({ label: name.data, tracks: [], user_id: user.id })
       .select('id')
       .single()
 
@@ -41,10 +40,16 @@ export async function createPlaylist(
 
 export async function markPlaylistPlayed(id: string) {
   const supabase = createClient(await cookies())
-  const { data: { user } } = await supabase.auth.getUser()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
   if (!user) return false
-  const { data, error } = await supabase.from('playlists')
+  const { data, error } = await supabase
+    .from('playlists')
     .update({ last_played_at: new Date().toISOString() })
-    .eq('user_id', user.id).eq('id', id).select('id').single()
+    .eq('user_id', user.id)
+    .eq('id', id)
+    .select('id')
+    .single()
   return !error && Boolean(data)
 }

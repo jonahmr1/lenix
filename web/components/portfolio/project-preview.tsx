@@ -20,9 +20,7 @@ export function ProjectPreview({
         inert
         className='pointer-events-none fixed inset-x-0 top-0 -z-10 h-svh w-full border-0 blur-xs transition-[filter] duration-300 group-hover/preview:blur-sm motion-reduce:absolute motion-reduce:transition-none'
       />
-      <div className='relative py-6 min-[801px]:py-[30px]'>
-        {children}
-      </div>
+      <div className='relative py-6 min-[801px]:py-[30px]'>{children}</div>
     </div>
   )
 }

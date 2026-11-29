@@ -2,6 +2,7 @@
 
 import { videoIdSchema } from './validation'
 
+import { matchSpotifyTrack } from './spotify-match'
 import { spotifySongKey } from './spotify-song-key'
 import { cookies } from 'next/headers'
 import { revalidatePath } from 'next/cache'
@@ -85,12 +86,7 @@ export async function readSpotifyPlaylist(
     const entity = state?.data?.entity as
       | {
           name?: string
-          trackList?: {
-            title: string
-            subtitle: string
-            duration: number
-            entityType: string
-          }[]
+          trackList?: SpotifyTrack[]
         }
       | undefined
     const structuredData =
@@ -214,86 +210,26 @@ export async function matchSpotifyTracks(
         .maybeSingle()
       if (cacheError)
         return { error: 'Couldn’t load saved matches. Please try again.' }
-      if (cached) {
-        if (cached.video_id && !tracks.includes(cached.video_id))
-          tracks.push(cached.video_id)
-        else
-          skipped.push({
-            title: song.title,
-            artist: song.subtitle,
-            ...(cached.video_id
-              ? { reason: 'Matched a YouTube track already added' }
-              : {}),
-          })
-        continue
-      }
-      const result = await searchTracks(`${song.title} ${song.subtitle}`)
-      if ('error' in result) return { error: result.error }
-      const normalize = (value: string) =>
-        value
-          .normalize('NFKD')
-          .replace(/\p{M}/gu, '')
-          .toLowerCase()
-          .replace(/[^\p{L}\p{N}]+/gu, ' ')
-          .trim()
-      const titleWords = normalize(song.title).split(' ')
-      const artist = normalize(song.subtitle)
-      const ranked = result.tracks
-        .map(track => {
-          const title = normalize(track.title)
-          const artistMatch = normalize(
-            `${track.title} ${track.channel}`
-          ).includes(artist)
-          const titleMatch =
-            titleWords.filter(word => title.includes(word)).length /
-            titleWords.length
-          const seconds = track.duration
-            .split(':')
-            .reduce((total, part) => total * 60 + Number(part), 0)
-          const difference = Math.abs(seconds - song.duration / 1000)
-          const otherVersion = [
-            'live',
-            'remix',
-            'cover',
-            'karaoke',
-            'slowed',
-            'sped up',
-          ].some(
-            version =>
-              title.includes(version) &&
-              !normalize(song.title).includes(version)
-          )
+      let id = cached?.video_id ?? null
+      if (!cached) {
+        const result = await searchTracks(`${song.title} ${song.subtitle}`)
+        if ('error' in result) return { error: result.error }
+        id = matchSpotifyTrack(song, result.tracks)
+        const { error: saveError } = await supabase
+          .from('spotify_matches')
+          .upsert({ user_id: user.id, song_key: key, video_id: id })
+        if (saveError)
           return {
-            id: track.id,
-            score:
-              titleMatch * 5 +
-              Number(artistMatch) * 3 +
-              (difference < 10 ? 2 : difference < 30 ? 1 : 0) -
-              Number(otherVersion) * 4,
-            eligible: titleMatch >= 0.7 && artistMatch,
+            error: 'Couldn’t save the match to your account. Please try again.',
           }
-        })
-        .filter(track => track.eligible)
-        .sort((a, b) => b.score - a.score)
-      const { error: saveError } = await supabase
-        .from('spotify_matches')
-        .upsert({
-          user_id: user.id,
-          song_key: key,
-          video_id: ranked[0]?.id ?? null,
-        })
-      if (saveError)
-        return {
-          error: 'Couldn’t save the match to your account. Please try again.',
-        }
-      if (ranked[0] && tracks.includes(ranked[0].id))
+      }
+      if (id && !tracks.includes(id)) tracks.push(id)
+      else
         skipped.push({
           title: song.title,
           artist: song.subtitle,
-          reason: 'Matched a YouTube track already added',
+          ...(id ? { reason: 'Matched a YouTube track already added' } : {}),
         })
-      else if (ranked[0]) tracks.push(ranked[0].id)
-      else skipped.push({ title: song.title, artist: song.subtitle })
     }
     return { tracks, skipped }
   } catch {

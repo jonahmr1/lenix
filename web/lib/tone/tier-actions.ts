@@ -11,15 +11,9 @@ export async function setTrackTier(
   videoId: string | string[],
   target: number | 'ascend' | 'descend'
 ) {
-  const ids = [...new Set(Array.isArray(videoId) ? videoId : [videoId])]
-  if (
-    !ids.length ||
-    ids.some(
-      videoId =>
-        !trackTierSchema.safeParse({ playlistId, videoId, target }).success
-    )
-  )
-    return { error: 'Choose a valid track and tier.' }
+  const parsed = trackTierSchema.safeParse({ playlistId, videoId, target })
+  if (!parsed.success) return { error: 'Choose a valid track and tier.' }
+  const ids = parsed.data.videoId
   try {
     const supabase = createClient(await cookies())
     const {

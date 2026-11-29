@@ -4,7 +4,6 @@ import { useApp } from '@/app/tone/provider'
 import { Button } from '@/components/ui/button'
 import { Spinner } from '@/components/ui/spinner'
 import { TrackTable } from './track-table'
-import { TrackMenu } from './track-menu'
 
 export function SearchHistory() {
   const { state } = useApp()
@@ -57,12 +56,7 @@ export function SearchHistory() {
           Previously played
         </h2>
         {tracks.length ? (
-          <TrackTable
-            tracks={tracks}
-            renderMenu={(track, row) => (
-              <TrackMenu track={track}>{row}</TrackMenu>
-            )}
-          />
+          <TrackTable tracks={tracks} />
         ) : (
           <p className='text-sm text-muted-foreground'>
             No recently played tracks.

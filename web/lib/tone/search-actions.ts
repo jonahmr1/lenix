@@ -6,7 +6,7 @@ import { youtubeClient, youtubeFailure } from './youtube'
 import { getTrackDetails } from './track-details'
 import { pageTokenSchema, searchQuerySchema, videoIdSchema } from './validation'
 
-export interface SearchTrack {
+export type SearchTrack = {
   id: string
   title: string
   channel: string

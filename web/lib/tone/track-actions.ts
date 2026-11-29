@@ -11,16 +11,13 @@ export async function setTrackInPlaylist(
   videoId: string | string[],
   included: boolean
 ): Promise<{ playlistName: string } | { error: string }> {
-  const ids = [...new Set(Array.isArray(videoId) ? videoId : [videoId])]
-  if (
-    !ids.length ||
-    ids.some(
-      videoId =>
-        !trackMembershipSchema.safeParse({ playlistId, videoId, included })
-          .success
-    )
-  )
-    return { error: 'Choose a valid track and playlist.' }
+  const parsed = trackMembershipSchema.safeParse({
+    playlistId,
+    videoId,
+    included,
+  })
+  if (!parsed.success) return { error: 'Choose a valid track and playlist.' }
+  const ids = parsed.data.videoId
   try {
     const supabase = createClient(await cookies())
     const {
@@ -42,20 +39,20 @@ export async function setTrackInPlaylist(
       if (ids.every(id => playlist.tracks.includes(id) === included))
         return { playlistName: playlist.label }
 
+      const tracks = included
+        ? [...new Set([...playlist.tracks, ...ids])]
+        : playlist.tracks.filter(id => !ids.includes(id))
+
       // Compare the previous array so another tab's changes cannot be overwritten.
       const previous = `{${playlist.tracks.map(id => JSON.stringify(id)).join(',')}}`
       const { data: updated, error: updateError } = await supabase
         .from('playlists')
         .update({
           track_tiers: normalizeTiers(
-            included
-              ? [...new Set([...playlist.tracks, ...ids])]
-              : playlist.tracks.filter(id => !ids.includes(id)),
+            tracks,
             playlist.track_tiers as Record<string, number>
           ),
-          tracks: included
-            ? [...new Set([...playlist.tracks, ...ids])]
-            : playlist.tracks.filter(id => !ids.includes(id)),
+          tracks,
         })
         .eq('id', playlistId)
         .eq('user_id', user.id)

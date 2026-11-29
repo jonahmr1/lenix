@@ -6,8 +6,18 @@ export function normalizeTiers(ids: string[], tiers: Record<string, number>) {
   const occupied = [...new Set(ids.map(id => tiers[id] ?? 1))].sort(
     (a, b) => a - b
   )
-  return Object.fromEntries(
-    ids.map(id => [id, occupied.indexOf(tiers[id] ?? 1) + 1])
+  const positions = new Map(occupied.map((tier, index) => [tier, index + 1]))
+  return Object.fromEntries(ids.map(id => [id, positions.get(tiers[id] ?? 1)!]))
+}
+
+export function getPlaylistTiers(
+  ids: string[],
+  playlistId: string | null | undefined,
+  tiers: Record<string, PriorityTier>
+) {
+  return normalizeTiers(
+    ids,
+    Object.fromEntries(ids.map(id => [id, tiers[`${playlistId}:${id}`] ?? 1]))
   )
 }
 
@@ -36,11 +46,10 @@ export function createPriorityQueue(
   tiers: Record<string, PriorityTier>
 ) {
   const unique = [...new Map(tracks.map(track => [track.id, track])).values()]
-  const normalized = normalizeTiers(
+  const normalized = getPlaylistTiers(
     unique.map(track => track.id),
-    Object.fromEntries(
-      unique.map(track => [track.id, tiers[`${playlistId}:${track.id}`] ?? 1])
-    )
+    playlistId,
+    tiers
   )
   const count = Math.max(0, ...Object.values(normalized))
   const queue: SearchTrack[] = []
