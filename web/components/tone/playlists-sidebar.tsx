@@ -79,6 +79,12 @@ export function PlaylistsSidebar({ account }: { account: Account }) {
                                 playlistId === playlist.id ? 'page' : undefined
                               }
                               onClick={() => setOpenMobile(false)}
+                              onDoubleClick={() =>
+                                setState(previous => ({
+                                  ...previous,
+                                  pendingPlaylistPlay: playlist.id,
+                                }))
+                              }
                             >
                               <span
                                 className={

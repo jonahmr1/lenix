@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { createPriorityQueue, normalizeTiers } from '@/lib/tone/priority-queue'
-import { useEffect } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import { markPlaylistPlayed } from '@/lib/tone/playlist-actions'
 import { toast } from 'sonner'
 import type { SearchTrack } from '@/lib/tone/search-actions'
@@ -34,19 +34,73 @@ export function PlaylistTracks({
   useEffect(() => {
     if (error) toast.error(error)
   }, [error])
-  if (!playlist) notFound()
   const tiers = normalizeTiers(
-    playlist.tracks,
+    playlist?.tracks ?? [],
     Object.fromEntries(
-      playlist.tracks.map(id => [
+      (playlist?.tracks ?? []).map(id => [
         id,
-        state.trackTiers[`${playlist.id}:${id}`] ?? 1,
+        state.trackTiers[`${playlist?.id}:${id}`] ?? 1,
       ])
     )
   )
   const visibleTracks = tracks
-    .filter(track => playlist.tracks.includes(track.id))
+    .filter(track => playlist?.tracks.includes(track.id))
     .sort((a, b) => tiers[a.id] - tiers[b.id])
+
+  const playPlaylist = useCallback(() => {
+    if (!playlist || !visibleTracks.length) return
+    const queue = createPriorityQueue(
+      visibleTracks,
+      playlist.id,
+      state.trackTiers
+    )
+    state.player?.loadVideoById(queue[0].id)
+    setState(previous => ({
+      ...previous,
+      playlists: [
+        playlist,
+        ...previous.playlists.filter(item => item.id !== playlist.id),
+      ],
+      queue,
+      nextQueue: previous.repeatQueue
+        ? createPriorityQueue(visibleTracks, playlist.id, previous.trackTiers)
+        : [],
+      queueIndex: 0,
+      queuePlaylistId: playlist.id,
+      currentTrack: queue[0],
+      pendingSearchPlay: null,
+      pendingPlaylistPlay: null,
+    }))
+    void markPlaylistPlayed(playlist.id)
+      .then(saved => {
+        if (!saved) toast.error('Couldn’t sync the playlist order.')
+      })
+      .catch(() => toast.error('Couldn’t sync the playlist order.'))
+  }, [playlist, visibleTracks, state.player, state.trackTiers, setState])
+
+  const handledPlay = useRef(false)
+  useEffect(() => {
+    if (state.pendingPlaylistPlay !== playlistId) {
+      handledPlay.current = false
+      return
+    }
+    if (handledPlay.current) return
+    handledPlay.current = true
+    if (error || !visibleTracks.length) {
+      setState(previous => ({ ...previous, pendingPlaylistPlay: null }))
+      return
+    }
+    playPlaylist()
+  }, [
+    state.pendingPlaylistPlay,
+    playlistId,
+    error,
+    visibleTracks.length,
+    playPlaylist,
+    setState,
+  ])
+
+  if (!playlist) notFound()
 
   return (
     <div className='not-typeset flex flex-1 flex-col gap-6 p-4 md:p-6'>
@@ -65,38 +119,7 @@ export function PlaylistTracks({
           size='icon-lg'
           aria-label='Play playlist'
           disabled={!visibleTracks.length}
-          onClick={() => {
-            const queue = createPriorityQueue(
-              visibleTracks,
-              playlist.id,
-              state.trackTiers
-            )
-            state.player?.loadVideoById(queue[0].id)
-            setState(previous => ({
-              ...previous,
-              playlists: [
-                playlist,
-                ...previous.playlists.filter(item => item.id !== playlist.id),
-              ],
-              queue,
-              nextQueue: previous.repeatQueue
-                ? createPriorityQueue(
-                    visibleTracks,
-                    playlist.id,
-                    previous.trackTiers
-                  )
-                : [],
-              queueIndex: 0,
-              queuePlaylistId: playlist.id,
-              currentTrack: queue[0],
-              pendingSearchPlay: null,
-            }))
-            void markPlaylistPlayed(playlist.id)
-              .then(saved => {
-                if (!saved) toast.error('Couldn’t sync the playlist order.')
-              })
-              .catch(() => toast.error('Couldn’t sync the playlist order.'))
-          }}
+          onClick={playPlaylist}
         >
           <PlayIcon className='size-1/2' weight='fill' />
         </Button>

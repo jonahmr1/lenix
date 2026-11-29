@@ -37,6 +37,7 @@ interface AppState {
   lyricsOpen: boolean
   lyrics: (Lyrics & { id: string; status: 'loading' | 'ready' | 'error'; following: boolean }) | null
   history: HistoryEntry[] | null
+  pendingPlaylistPlay: string | null
   pendingSearchPlay: string | null
   trackTiers: Record<string, PriorityTier>
   player: YouTubePlayer | null
@@ -111,6 +112,7 @@ export function AppProvider({
     lyricsOpen: false,
     lyrics: null,
     history: null,
+    pendingPlaylistPlay: null,
     pendingSearchPlay: null,
     trackTiers,
     player: null,
