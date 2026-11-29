@@ -111,7 +111,7 @@ export function Player() {
       {isMobile ? (
         <footer
           aria-label='Player'
-          className='shrink-0 space-y-2 bg-sidebar px-3 pt-2 pb-[calc(1rem+env(safe-area-inset-bottom))]'
+          className='shrink-0 space-y-2 bg-sidebar px-3 pt-2 pb-[calc(2rem+env(safe-area-inset-bottom))]'
         >
           <div className='flex items-center gap-3'>
             {track && (
