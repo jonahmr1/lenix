@@ -55,7 +55,9 @@ export function PlaylistTracks({
           <ArrowLeftIcon />
         </Link>
       </Button>
-      <h1 className='text-8xl font-bold'>{playlist.name}</h1>
+      <h1 className='text-4xl font-bold wrap-break-word md:text-6xl xl:text-8xl'>
+        {playlist.name}
+      </h1>
       <Separator />
       <div className='flex items-center'>
         <Button

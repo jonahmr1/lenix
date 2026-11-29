@@ -100,7 +100,7 @@ export function Player() {
     </Button>
   )
 
-  return isMobile || state.playerExpanded ? (
+  return (
     <Drawer
       dismissible={!pocketActive}
       open={state.playerExpanded}
@@ -108,42 +108,80 @@ export function Player() {
         !pocketActive && setState(previous => ({ ...previous, playerExpanded }))
       }
     >
-      <footer
-        aria-label='Player'
-        className='shrink-0 space-y-2 bg-sidebar px-3 py-2'
-      >
-        <div className='flex items-center gap-3'>
-          {track && (
-            <img
-              src={`https://i.ytimg.com/vi/${track.id}/mqdefault.jpg`}
-              alt=''
-              width={40}
-              height={40}
-              className='size-10 shrink-0 rounded-md object-cover'
-            />
-          )}
-          <DrawerTrigger asChild>
-            <button
-              className='min-w-0 flex-1 text-left select-text'
-              aria-label='Expand player'
-            >
-              <span className='block truncate text-sm font-medium'>
-                {track?.title ?? 'Nothing playing'}
-              </span>
-              {track && (
-                <span className='block truncate text-xs text-muted-foreground'>
-                  {track.channel}
+      {isMobile ? (
+        <footer
+          aria-label='Player'
+          className='shrink-0 space-y-2 bg-sidebar px-3 pt-2 pb-[calc(1rem+env(safe-area-inset-bottom))]'
+        >
+          <div className='flex items-center gap-3'>
+            {track && (
+              <img
+                src={`https://i.ytimg.com/vi/${track.id}/mqdefault.jpg`}
+                alt=''
+                width={40}
+                height={40}
+                className='size-10 shrink-0 rounded-md object-cover'
+              />
+            )}
+            <DrawerTrigger asChild>
+              <button
+                className='min-w-0 flex-1 text-left select-text'
+                aria-label='Expand player'
+              >
+                <span className='block truncate text-sm font-medium'>
+                  {track?.title ?? 'Nothing playing'}
                 </span>
+                {track && (
+                  <span className='block truncate text-xs text-muted-foreground'>
+                    {track.channel}
+                  </span>
+                )}
+              </button>
+            </DrawerTrigger>
+            {trackMenuButton}
+            {lyricsButton}
+            <PlayButton />
+          </div>
+          <Timeline />
+        </footer>
+      ) : (
+        <footer
+          aria-label='Player'
+          className='flex h-15 shrink-0 items-center gap-3 bg-sidebar px-2'
+        >
+          <div className='hidden min-w-0 flex-1 items-center gap-3 sm:flex'>
+            {track && (
+              <img
+                src={`https://i.ytimg.com/vi/${track.id}/mqdefault.jpg`}
+                alt=''
+                width={48}
+                height={48}
+                className='size-10 shrink-0 rounded-md object-cover'
+              />
+            )}
+            <div className='min-w-0 select-text *:text-foreground'>
+              <p className='truncate text-sm font-medium'>
+                {track?.title ?? 'Nothing playing'}
+              </p>
+              {track && (
+                <p className='truncate text-xs text-muted-foreground!'>
+                  {track.channel}
+                </p>
               )}
-            </button>
-          </DrawerTrigger>
-          {trackMenuButton}
-          {lyricsButton}
-          <PlayButton />
-        </div>
-        <Timeline />
-      </footer>
-      <DrawerContent className='mt-0! h-dvh! max-h-dvh! overflow-y-auto p-0 before:inset-0 before:rounded-none before:border-0'>
+            </div>
+            {trackMenuButton}
+          </div>
+          <div className='flex min-w-0 flex-[2] flex-col gap-2'>
+            <PlayerControls />
+            <Timeline />
+          </div>
+          <div className='flex flex-1 items-center justify-end gap-3'>
+            {lyricsButton}
+            <VolumeControls />
+          </div>
+        </footer>
+      )}
+      <DrawerContent className='mt-0! h-dvh! max-h-dvh! overflow-hidden p-0 before:inset-0 before:rounded-none before:border-0'>
         {pocketActive ? (
           <PocketMode />
         ) : (
@@ -175,17 +213,17 @@ export function Player() {
                 Track details and playback controls.
               </DrawerDescription>
             </DrawerHeader>
-            <div className='flex min-h-0 flex-1 flex-col justify-center gap-6 px-6 pb-8 landscape:grid landscape:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] landscape:content-center landscape:items-center landscape:gap-x-6 landscape:gap-y-2 landscape:pb-3 landscape:[&>:first-child]:row-span-4 landscape:[&>:first-child]:w-[min(100%,52dvh)] landscape:[&>:first-child]:justify-self-center'>
+            <div className='flex min-h-0 flex-1 flex-col justify-center-safe gap-6 overflow-y-auto px-6 pb-8 landscape:grid landscape:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] landscape:content-center landscape:items-center landscape:gap-x-6 landscape:gap-y-2 landscape:pb-3 landscape:[&>:first-child]:row-span-4 landscape:[&>:first-child]:w-[min(100%,52dvh)] landscape:[&>:first-child]:max-w-none landscape:[&>:first-child]:justify-self-center'>
               {track ? (
                 <img
                   src={`https://i.ytimg.com/vi/${track.id}/mqdefault.jpg`}
                   alt=''
                   width={320}
                   height={320}
-                  className='aspect-square w-full shrink-0 self-center rounded-xl object-cover'
+                  className='aspect-square w-full max-w-[min(100%,38dvh)] shrink-0 self-center rounded-xl object-cover'
                 />
               ) : (
-                <div className='flex aspect-square w-full shrink-0 items-center justify-center rounded-xl bg-muted'>
+                <div className='flex aspect-square w-full max-w-[min(100%,38dvh)] shrink-0 items-center justify-center self-center rounded-xl bg-muted'>
                   <MusicNotesIcon
                     className='size-16 text-muted-foreground'
                     aria-hidden='true'
@@ -213,41 +251,5 @@ export function Player() {
         )}
       </DrawerContent>
     </Drawer>
-  ) : (
-    <footer
-      aria-label='Player'
-      className='flex h-15 shrink-0 items-center gap-3 bg-sidebar px-2'
-    >
-      <div className='hidden min-w-0 flex-1 items-center gap-3 sm:flex'>
-        {track && (
-          <img
-            src={`https://i.ytimg.com/vi/${track.id}/mqdefault.jpg`}
-            alt=''
-            width={48}
-            height={48}
-            className='size-10 shrink-0 rounded-md object-cover'
-          />
-        )}
-        <div className='min-w-0 select-text *:text-foreground'>
-          <p className='truncate text-sm font-medium'>
-            {track?.title ?? 'Nothing playing'}
-          </p>
-          {track && (
-            <p className='truncate text-xs text-muted-foreground!'>
-              {track.channel}
-            </p>
-          )}
-        </div>
-        {trackMenuButton}
-      </div>
-      <div className='flex min-w-0 flex-[2] flex-col gap-2'>
-        <PlayerControls />
-        <Timeline />
-      </div>
-      <div className='flex flex-1 items-center justify-end gap-3'>
-        {lyricsButton}
-        <VolumeControls />
-      </div>
-    </footer>
   )
 }

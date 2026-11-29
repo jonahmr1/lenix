@@ -59,18 +59,27 @@ export function createPriorityQueue(
 }
 
 // Both automatic advancement and the Next button use the same cycle boundary.
-export function advancePriorityQueue(state: {
-  queue: SearchTrack[]
-  nextQueue: SearchTrack[]
-  queueIndex: number
-  queuePlaylistId: string | null
-  repeatQueue: boolean
-  trackTiers: Record<string, number>
-}) {
-  const wraps = state.queueIndex + 1 >= state.queue.length
+export function advancePriorityQueue(
+  state: {
+    queue: SearchTrack[]
+    nextQueue: SearchTrack[]
+    queueIndex: number
+    queuePlaylistId: string | null
+    repeatQueue: boolean
+    trackTiers: Record<string, number>
+  },
+  excluded: ReadonlySet<string> = new Set()
+) {
+  let wraps = state.queueIndex + 1 >= state.queue.length
   if (wraps && !state.repeatQueue) return null
-  const queue = wraps ? state.nextQueue : state.queue
-  const queueIndex = wraps ? 0 : state.queueIndex + 1
+  let queue = wraps ? state.nextQueue : state.queue
+  let queueIndex = wraps ? 0 : state.queueIndex + 1
+  while (queue[queueIndex] && excluded.has(queue[queueIndex].id)) queueIndex++
+  if (queueIndex >= queue.length && !wraps && state.repeatQueue) {
+    wraps = true
+    queue = state.nextQueue
+    queueIndex = queue.findIndex(track => !excluded.has(track.id))
+  }
   if (!queue[queueIndex]) return null
   return {
     queue,

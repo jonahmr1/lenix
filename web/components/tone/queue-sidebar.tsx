@@ -34,6 +34,7 @@ export function QueueSidebar() {
   const { isMobile } = useSidebar()
   const track = state.currentTrack
   const restoredTrack = useRef(track)
+  const failedTracks = useRef(new Set<string>())
   const tiers = normalizeTiers(
     state.queue.map(track => track.id),
     Object.fromEntries(
@@ -72,21 +73,28 @@ export function QueueSidebar() {
           },
         }}
         onReady={async event => {
-          setState(previous => ({ ...previous, player: event.target }))
           if (track && track.id === restoredTrack.current?.id)
             event.target.cueVideoById({
               videoId: track.id,
               startSeconds: state.playback.time,
             })
           else if (track) event.target.loadVideoById(track.id)
-          event.target.setVolume(state.playback.volume)
-          if (state.playback.muted) event.target.mute()
-          event.target.setPlaybackRate(state.playback.rate)
+          await event.target.setVolume(state.playback.volume)
+          await (state.playback.muted
+            ? event.target.mute()
+            : event.target.unMute())
+          await event.target.setPlaybackRate(state.playback.rate)
+          setState(previous => ({ ...previous, player: event.target }))
           const iframe = await event.target.getIframe()
           iframe.tabIndex = -1
         }}
         onStateChange={event => {
-          if (event.data === 1 && track && state.pendingSearchPlay === track.id) {
+          if (event.data === 1) failedTracks.current.clear()
+          if (
+            event.data === 1 &&
+            track &&
+            state.pendingSearchPlay === track.id
+          ) {
             setState(previous => ({ ...previous, pendingSearchPlay: null }))
             void saveHistory({ kind: 'track', track })
               .then(result => {
@@ -125,9 +133,28 @@ export function QueueSidebar() {
           event.target.loadVideoById(next.currentTrack.id)
           setState(previous => ({ ...previous, ...next }))
         }}
-        onError={() =>
-          toast.error('YouTube couldn’t play this track. Try another track.')
-        }
+        onError={event => {
+          if (!track) return
+          failedTracks.current.add(track.id)
+          const next = advancePriorityQueue(state, failedTracks.current)
+          toast.error(
+            next
+              ? 'YouTube couldn’t play this track. Skipping to the next track.'
+              : 'YouTube couldn’t play this track. No playable tracks remain in the queue.'
+          )
+          if (next) {
+            event.target.loadVideoById(next.currentTrack.id)
+            setState(previous => ({ ...previous, ...next }))
+          } else {
+            event.target.stopVideo()
+            setState(previous => ({
+              ...previous,
+              pendingSearchPlay: null,
+              playback: { ...previous.playback, playing: false },
+            }))
+            failedTracks.current.clear()
+          }
+        }}
       />
     </div>
   )

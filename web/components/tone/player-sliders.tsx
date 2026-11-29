@@ -87,7 +87,7 @@ export function VolumeControls() {
       </DropdownMenu>
       {muteButton}
       <Slider
-        className={`${isMobile ? 'min-w-0 flex-1' : 'w-24'} [&_[data-slot=slider-track]]:bg-muted-foreground/25`}
+        className={`${isMobile || state.playerExpanded ? 'min-w-0 flex-1' : 'w-24'} [&_[data-slot=slider-track]]:bg-muted-foreground/25`}
         aria-label='Volume'
         value={[playback.muted ? 0 : playback.volume]}
         max={100}
