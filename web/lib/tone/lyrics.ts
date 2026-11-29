@@ -1,4 +1,5 @@
 import { Lrc } from 'lrc-kit'
+import { parse } from 'trackparse'
 import { z } from 'zod'
 
 export interface Lyrics {
@@ -18,19 +19,14 @@ export const lyricsRecordsSchema = z.array(
 )
 
 export function lyricsSignature(title: string, channel: string) {
-  const cleaned = title
-    .replace(
-      /\s*[([](?:official\s*)?(?:music\s*)?(?:video|audio|lyric(?:s| video)?|visuali[sz]er|HD|HQ|4K)[^\])]*[\])]/gi,
-      ''
-    )
-    .trim()
-  const parts = cleaned.split(/\s[-–—]\s/)
+  const track = parse(title, { mode: 'youtube', uploader: channel })
   return {
-    title: parts.length > 1 ? parts.slice(1).join(' - ').trim() : cleaned,
-    artist:
-      parts.length > 1
-        ? parts[0].trim()
-        : channel.replace(/\s*-\s*Topic$|VEVO$/gi, '').trim(),
+    title: track.fullTitle,
+    artist: track.artists
+      .map((artist, index) =>
+        index ? `${artist.joiner ?? '&'} ${artist.name}` : artist.name
+      )
+      .join(' '),
   }
 }
 
