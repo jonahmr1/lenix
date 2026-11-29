@@ -76,10 +76,10 @@ export function AuthControls({
 
   return (
     <div className='space-y-8'>
-      {!compact && (
+      {account && !compact && (
         <div className='space-y-3 text-center'>
           <h1 className='text-3xl font-normal tracking-tight sm:text-4xl'>
-            {account ? 'Your account' : 'Welcome to Tonelix'}
+            Your account
           </h1>
         </div>
       )}
