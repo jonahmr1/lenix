@@ -48,7 +48,7 @@ export function SelectedWork({
                   asChild
                   variant='outline'
                   size='lg'
-                  className='mt-4 bg-background text-neutral-900 text-base min-[801px]:mt-0 dark:bg-background'
+                  className='mt-4 bg-neutral-200! text-neutral-900 text-base min-[801px]:mt-0'
                 >
                   <Link href={project.href}>Open app</Link>
                 </Button>
