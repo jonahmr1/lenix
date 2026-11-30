@@ -45,7 +45,8 @@ export async function generateMetadata(
   if (!page) notFound()
 
   return {
-    title: page.data.title,
+    title: `${page.data.title} | Lenix Documentation`,
     description: page.data.description,
+    alternates: { canonical: page.url },
   }
 }

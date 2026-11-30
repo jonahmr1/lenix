@@ -1,5 +1,7 @@
 export const metadata = {
   title: 'Lenix · Contact',
+  description:
+    'Contact Lenix about AI engineering roles, freelance projects, or collaboration.',
   alternates: { canonical: 'https://lenix.dev/contact' },
 }
 

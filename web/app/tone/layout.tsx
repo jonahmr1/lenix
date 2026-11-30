@@ -15,7 +15,9 @@ import { Player } from '@/components/tone/player'
 import { SidebarInset } from '@/components/ui/sidebar'
 
 export const metadata: Metadata = {
-	title: 'Tonelix — Music App',
+  title: 'Tonelix — Music App',
+  description:
+    'A YouTube music player that helps sort your library and gives your favorites more play.',
   alternates: { canonical: 'https://lenix.dev/tone' },
   manifest: '/tone/manifest.webmanifest',
   appleWebApp: { capable: true, title: 'Tonelix' },

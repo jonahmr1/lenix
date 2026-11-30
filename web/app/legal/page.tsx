@@ -10,7 +10,9 @@ import { get } from '@/lib/data'
 import { entries } from '@lenix/lenix'
 
 export const metadata = {
-  title: 'Lenix ·݀ Legal',
+  title: 'Lenix · Legal',
+  description:
+    'Read the terms of service, privacy policy, and refund policy for Lenix products and services.',
   alternates: { canonical: 'https://lenix.dev/legal' },
 }
 

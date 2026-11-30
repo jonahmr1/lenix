@@ -172,7 +172,7 @@ export function JourneyMilestone({
           weight='bold'
         />
       </TimelineIndicator>
-      <TimelineSeparator className='bg-border ' />
+      <TimelineSeparator className='bg-border' />
     </TimelineItem>
   )
 }
