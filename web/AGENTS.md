@@ -24,3 +24,12 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+# Scope continuity and completion
+
+- Before acting on a follow-up such as "do it" or "do everything," review the earlier conversation and recover the full agreed scope, including accepted decisions and outstanding work.
+- Distinguish suggestions from agreed actions. If an earlier choice remains ambiguous, clarify that specific choice while continuing independent authorized work; do not silently omit it or downgrade it to optional.
+- Keep track of every agreed item through completion. Later questions, corrections, and short replies do not erase earlier commitments.
+- Distinguish work that is prepared locally, published, verified, or blocked. A local change is not a live fix, and a submitted request is not a verified outcome.
+- Before reporting completion, reconcile the result against the full agreed scope. Name every unfinished item and its concrete blocker or next step. Use "done" or "everything" only when all agreed work is complete.
+- When the user points out an omission, review the whole prior scope for other omissions rather than addressing only the latest example. Apply corrections to the ongoing work instead of merely promising to improve.
