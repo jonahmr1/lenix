@@ -159,8 +159,8 @@ export function PlaylistsSidebar({ account }: { account: Account }) {
       <AccountMenu account={account} />
       <SidebarRail
         aria-label='Toggle playlists'
-        title='Toggle playlists (Ctrl+B)'
-        aria-keyshortcuts='Control+b'
+        title='Toggle playlists (Shift+B)'
+        aria-keyshortcuts='Shift+b'
         className='after:inset-y-2 after:w-2 after:rounded-l-xl after:border-y-2 after:border-l-2 after:border-transparent hover:after:border-sidebar-border hover:after:bg-transparent'
       />
     </Sidebar>

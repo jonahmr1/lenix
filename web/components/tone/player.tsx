@@ -1,5 +1,6 @@
 'use client'
 
+import { useHotkeys } from 'react-hotkeys-hook'
 import { useApp } from '@/app/tone/provider'
 import { Button } from '@/components/ui/button'
 import { useSidebar } from '@/components/ui/sidebar'
@@ -28,6 +29,25 @@ export function Player() {
   const { isMobile } = useSidebar()
   const track = state.currentTrack
   const pocketActive = state.pocketMode !== null
+  const toggleLyrics = () =>
+    setState(previous => ({
+      ...previous,
+      lyricsOpen: !previous.lyricsOpen,
+      playerExpanded: false,
+    }))
+
+  useHotkeys(
+    'shift+l',
+    toggleLyrics,
+    {
+      enabled: !!track && !pocketActive,
+      preventDefault: true,
+      useKey: true,
+      ignoreEventWhen: event => event.repeat,
+    },
+    [setState]
+  )
+
   const trackMenuButton = track && (
     <TrackMenu track={track} playlistId={state.queuePlaylistId} dropdown>
       <Button
@@ -46,15 +66,11 @@ export function Player() {
       variant={state.lyricsOpen ? 'secondary' : 'ghost'}
       size='icon'
       aria-label='Lyrics'
+      aria-keyshortcuts='Shift+l'
+      title='Lyrics (Shift+L)'
       aria-pressed={state.lyricsOpen}
       disabled={!track}
-      onClick={() =>
-        setState(previous => ({
-          ...previous,
-          lyricsOpen: !previous.lyricsOpen,
-          playerExpanded: false,
-        }))
-      }
+      onClick={toggleLyrics}
     >
       <ArticleIcon />
     </Button>

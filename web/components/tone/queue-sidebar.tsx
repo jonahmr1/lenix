@@ -190,8 +190,8 @@ export function QueueSidebar() {
                 }))
               }
               aria-label='Toggle queue'
-              title='Toggle queue (Ctrl+M)'
-              aria-keyshortcuts='Control+m'
+              title='Toggle queue (Shift+M)'
+              aria-keyshortcuts='Shift+m'
               className='group-data-[side=right]:-left-2 after:inset-y-2 after:w-2 after:-translate-x-full after:rounded-r-xl after:border-y-2 after:border-r-2 after:border-transparent group-data-[collapsible=offcanvas]:after:start-0 hover:after:border-sidebar-border hover:after:bg-transparent'
             />
           </Sidebar>

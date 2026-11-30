@@ -11,7 +11,7 @@ export function AppHeader() {
   const { isMobile, toggleSidebar } = useSidebar()
 
   useHotkeys(
-    'ctrl+b',
+    'shift+b',
     toggleSidebar,
     {
       preventDefault: true,
@@ -21,7 +21,7 @@ export function AppHeader() {
     [toggleSidebar]
   )
   useHotkeys(
-    'ctrl+m',
+    'shift+m',
     () => {
       const key = isMobile ? 'queueMobileOpen' : 'queueOpen'
       setState(previous => ({ ...previous, [key]: !previous[key] }))
