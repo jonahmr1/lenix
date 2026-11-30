@@ -43,12 +43,14 @@ export function TrackMenu({
   children,
   playlistId,
   dropdown = false,
+  onRemoveFromQueue,
 }: {
   track?: SearchTrack | null
   tracks?: SearchTrack[]
   children: ReactNode
   playlistId?: string | null
   dropdown?: boolean
+  onRemoveFromQueue?: () => void
 }) {
   const Menu = dropdown ? DropdownMenu : ContextMenu
   const MenuTrigger = dropdown ? DropdownMenuTrigger : ContextMenuTrigger
@@ -173,6 +175,9 @@ export function TrackMenu({
             <AddToPlaylistMenu tracks={tracks} dropdown={dropdown} />
           </MenuSubContent>
         </MenuSub>
+        {onRemoveFromQueue && (
+          <MenuItem onSelect={onRemoveFromQueue}>Remove from queue</MenuItem>
+        )}
         {playlist && (
           <>
             <MenuSub>

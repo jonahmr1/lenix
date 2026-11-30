@@ -104,6 +104,18 @@ export function QueueSidebar() {
             key={`${index}:${track.id}`}
             track={track}
             playlistId={state.queuePlaylistId}
+            onRemoveFromQueue={() =>
+              setState(previous => ({
+                ...previous,
+                queue: previous.queue.filter(
+                  (item, index) =>
+                    index <= previous.queueIndex || item.id !== track.id
+                ),
+                nextQueue: previous.nextQueue.filter(
+                  item => item.id !== track.id
+                ),
+              }))
+            }
           >
             <li className='text-xs'>
               {showTiers &&
