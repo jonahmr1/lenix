@@ -17,6 +17,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+	--color-brand: #a0ffed;
 	--font-heading: var(--font-heading);
 	--font-sans: var(--font-sans);
 	--color-sidebar-ring: var(--sidebar-ring);

@@ -70,7 +70,7 @@ export default function RootLayout({
         oxaniumHeading.variable
       )}
     >
-      <body className='typeset typeset-docs flex min-h-screen flex-col bg-[#a0ffed]'>
+      <body className='typeset typeset-docs flex min-h-screen flex-col bg-brand'>
         <div className='bg-background'>
           <ThemeProvider>
             <TooltipProvider>
