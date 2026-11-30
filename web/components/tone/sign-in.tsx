@@ -7,7 +7,7 @@ const features = [
     name: 'Auto-fit',
     heading: 'Give every track a home.',
     description:
-      'Auto-fit picks a suitable playlist, or creates one when none fits.',
+      'Auto-fit uses AI that picks a suitable playlist, or creates one when none fits.',
     alt: 'Auto-fit adds Let It Happen by Tame Impala to Psychedelic.',
     crop: { x: 510, y: 128, width: 578, height: 252 },
   },
