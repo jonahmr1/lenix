@@ -21,7 +21,7 @@ export function About({
         </h2>
         <Separator className='flex-1' />
       </div>
-      <div className='pt-4 min-[801px]:ml-[25%] min-[801px]:pt-[22px]'>
+      <div className='pt-4 min-[801px]:pt-[22px]'>
         <p className='text-[clamp(1.3rem,4.6vw,1.8rem)] leading-[1.35] tracking-[-.035em] min-[801px]:text-[clamp(1.45rem,3.3vw,2.35rem)] min-[801px]:leading-tight'>
           {profile.bio}
         </p>
@@ -29,7 +29,7 @@ export function About({
           {profile.ambition}
         </p>
       </div>
-      <div className='mt-7 grid items-baseline gap-3.5 min-[801px]:mt-11 min-[801px]:grid-cols-[22%_1fr] min-[801px]:gap-[3%]'>
+      <div className='mt-7 grid gap-4 min-[801px]:mt-8'>
         <h3 className='flex shrink-0 items-center gap-5 text-base font-[650] tracking-[-.035em] min-[801px]:text-lg'>
           AFK
           <Separator className='flex-1' />

@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { Separator } from '@/components/ui/separator'
 import type { Tables } from '@/supabase/types'
 
 const approachSchema = z.array(
@@ -15,14 +16,17 @@ export function Approach({
   return (
     <section
       aria-labelledby='approach-title'
-      className='mx-auto grid w-[calc(100%-48px)] max-w-[1120px] gap-6 border-t border-border py-8 min-[801px]:w-[calc(100%-96px)] min-[801px]:grid-cols-[22%_1fr] min-[801px]:gap-[3%] min-[801px]:py-10'
+      className='mx-auto grid w-[calc(100%-48px)] max-w-[1120px] gap-4 py-8 min-[801px]:w-[calc(100%-96px)]'
     >
-      <h2
-        id='approach-title'
-        className='text-base font-[650] tracking-[-.035em] min-[801px]:text-lg'
-      >
-        How I build
-      </h2>
+      <div className='flex items-center gap-5 min-[801px]:gap-[26px]'>
+        <h2
+          id='approach-title'
+          className='shrink-0 text-base font-[650] tracking-[-.035em] min-[801px]:text-lg'
+        >
+          How I build
+        </h2>
+        <Separator className='flex-1' />
+      </div>
       <div className='grid gap-6 min-[801px]:grid-cols-3 min-[801px]:gap-8'>
         {principles.map(principle => (
           <div key={principle.name}>
