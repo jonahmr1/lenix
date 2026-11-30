@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, type ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { usePathname } from 'next/navigation'
 import { toast } from 'sonner'
 import { useApp } from '@/app/tone/provider'
@@ -56,6 +56,7 @@ function LyricsView() {
   const track = state.currentTrack
   const { scrollToMessage } = useMessageScroller()
   const lyrics = state.lyrics?.id === track?.id ? state.lyrics : null
+  const scrolledLines = useRef<Lyrics['lines'] | null>(null)
   const duration =
     track?.duration
       .split(':')
@@ -116,14 +117,24 @@ function LyricsView() {
     if (line.time <= state.playback.time) active = index
   })
   useEffect(() => {
-    if (!lyrics?.following) return
+    if (lyrics?.status !== 'ready' || !lyrics.following || !lyrics.lines.length)
+      return
     scrollToMessage(String(Math.max(0, active)), {
       align: 'center',
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        ? 'instant'
-        : 'smooth',
+      behavior:
+        scrolledLines.current !== lyrics.lines ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          ? 'instant'
+          : 'smooth',
     })
-  }, [active, lyrics?.following, lyrics?.lines, scrollToMessage])
+    scrolledLines.current = lyrics.lines
+  }, [
+    active,
+    lyrics?.status,
+    lyrics?.following,
+    lyrics?.lines,
+    scrollToMessage,
+  ])
   const stopFollowing = () =>
     setState(previous =>
       previous.lyrics?.following
@@ -197,6 +208,7 @@ function LyricsView() {
                   <MessageScrollerItem
                     key={`${line.time}:${index}`}
                     messageId={String(index)}
+                    className='[content-visibility:visible]'
                   >
                     <button
                       aria-current={active === index ? 'true' : undefined}
