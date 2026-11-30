@@ -16,7 +16,7 @@ export function Approach({
   return (
     <section
       aria-labelledby='approach-title'
-      className='mx-auto grid w-[calc(100%-48px)] max-w-[1120px] gap-4 py-8 min-[801px]:w-[calc(100%-96px)]'
+      className='mx-auto grid w-[calc(100%-48px)] max-w-[1120px] gap-4 py-2 min-[801px]:w-[calc(100%-96px)]'
     >
       <div className='flex items-center gap-5 min-[801px]:gap-[26px]'>
         <h2

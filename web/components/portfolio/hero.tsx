@@ -14,7 +14,7 @@ export function Hero({
   >
 }) {
   return (
-    <header className='relative isolate pt-13 pb-18 min-[801px]:pt-22 min-[801px]:pb-[110px] 2xl:pb-[170px]'>
+    <header className='relative isolate flex flex-1 items-center pt-13 pb-18 min-[801px]:pt-22 min-[801px]:pb-[110px] 2xl:pb-[170px]'>
       <svg
         className='pointer-events-none absolute inset-0 -z-10 h-full w-full'
         viewBox='0 0 1440 650'

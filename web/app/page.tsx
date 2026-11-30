@@ -6,7 +6,6 @@ import { Hero } from '@/components/portfolio/hero'
 import { About } from '@/components/portfolio/about'
 import { Approach } from '@/components/portfolio/approach'
 import { SelectedWork } from '@/components/portfolio/selected-work'
-import { ServerRecipes } from '@/components/portfolio/server-recipes'
 import { JourneySection } from '@/components/portfolio/journey'
 import { GithubStatsSection } from '@/components/portfolio/github-stats'
 import { Contact } from '@/components/portfolio/contact'
@@ -39,11 +38,12 @@ async function Portfolio() {
   }
   return (
     <>
-      <Hero profile={profile} />
+      <div className='flex min-h-svh flex-col'>
+        <Hero profile={profile} />
+        <SelectedWork projects={profile.projects} />
+      </div>
       <About profile={profile} />
       <Approach approach={profile.approach} />
-      <SelectedWork projects={profile.projects} />
-      <ServerRecipes />
       <JourneySection />
       <GithubStatsSection />
       <Contact />

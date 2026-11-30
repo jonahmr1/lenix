@@ -10,7 +10,7 @@ export function About({
     <section
       id='about'
       aria-labelledby='about-title'
-      className={`mx-auto w-[calc(100%-48px)] max-w-[1120px] pb-[30px] min-[801px]:w-[calc(100%-96px)] min-[801px]:pb-13`}
+      className={`mx-auto w-[calc(100%-48px)] max-w-[1120px] pt-8 pb-[30px] min-[801px]:w-[calc(100%-96px)] min-[801px]:pb-13`}
     >
       <div className='flex items-center gap-5 min-[801px]:gap-[26px]'>
         <h2
