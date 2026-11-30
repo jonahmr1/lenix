@@ -9,7 +9,7 @@ import {
 } from '@/lib/tone/lyrics'
 
 const lyricsClient = new Client({
-  clientName: 'Tonelix/1.0 (https://www.lenix.dev/tone)',
+  clientName: 'Tonelix/1.0 (https://tone.lenix.dev)',
 })
 
 export async function GET(request: Request) {

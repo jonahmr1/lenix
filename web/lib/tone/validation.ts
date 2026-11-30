@@ -6,7 +6,7 @@ export const playlistNameSchema = z.string().trim().min(1)
 export const searchQuerySchema = z.string().trim().min(1)
 export const pageTokenSchema = z.string().max(512)
 export const playlistPathSchema = z.templateLiteral([
-  '/tone/playlist/',
+  z.union([z.literal('/tone/playlist/'), z.literal('/playlist/')]),
   playlistIdSchema,
 ])
 const trackIdsSchema = z

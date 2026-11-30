@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import { getTrackDetails } from '@/lib/tone/track-details'
 import type { ReactNode } from 'react'
-import { cookies } from 'next/headers'
+import { cookies, headers } from 'next/headers'
+import { toneBasePath, toneOrigin } from '@/lib/tone/routing'
 import { SignIn } from '@/components/tone/sign-in'
 import { createClient } from '@/supabase/server'
 import { AppProvider } from './provider'
@@ -18,7 +19,20 @@ export const metadata: Metadata = {
   title: 'Tonelix — Music App',
   description:
     'A YouTube music player that helps sort your library and gives your favorites more play.',
-  alternates: { canonical: 'https://lenix.dev/tone' },
+  metadataBase: new URL(toneOrigin),
+  alternates: { canonical: toneOrigin },
+  openGraph: {
+    title: 'Tonelix — Music App',
+    description: 'Listen to music and organize your playlists with AI.',
+    url: toneOrigin,
+    siteName: 'Tonelix',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Tonelix — Music App',
+    description: 'Listen to music and organize your playlists with AI.',
+  },
   manifest: '/tone/manifest.webmanifest',
   appleWebApp: { capable: true, title: 'Tonelix' },
   icons: { apple: '/icon.png' },
@@ -86,6 +100,7 @@ export default async function ToneLayout({
   return (
     <AppProvider
       key={user.id}
+      basePath={toneBasePath((await headers()).get('host'))}
       userId={user.id}
       cloudSession={sessionError ? undefined : cloudSession}
       playlists={playlists ?? []}

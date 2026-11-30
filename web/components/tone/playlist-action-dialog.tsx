@@ -18,7 +18,7 @@ import { useParams, useRouter } from 'next/navigation'
 import { createClient } from '@/supabase/client'
 
 export function PlaylistActionDialog() {
-  const { state, setState } = useApp()
+  const { basePath, state, setState } = useApp()
   const { playlistId } = useParams<{ playlistId?: string }>()
   const router = useRouter()
   return (
@@ -102,7 +102,7 @@ export function PlaylistActionDialog() {
             }
             startTransition(() => {
               if (action.type === 'delete' && playlistId === action.id)
-                router.replace('/tone')
+                router.replace(basePath || '/')
               setState(previous => ({
                 ...previous,
                 playlists:

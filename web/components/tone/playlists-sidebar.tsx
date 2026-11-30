@@ -32,7 +32,7 @@ import { CreatePlaylistDialog } from './create-playlist-dialog'
 import { ImportSpotifySheet } from './import-spotify-sheet'
 
 export function PlaylistsSidebar({ account }: { account: Account }) {
-  const { state, setState } = useApp()
+  const { basePath, state, setState } = useApp()
   const { playlistId } = useParams<{ playlistId?: string }>()
   const { isMobile, setOpenMobile } = useSidebar()
   return (
@@ -74,7 +74,7 @@ export function PlaylistsSidebar({ account }: { account: Account }) {
                             isActive={playlistId === playlist.id}
                           >
                             <Link
-                              href={`/tone/playlist/${playlist.id}`}
+                              href={`${basePath}/playlist/${playlist.id}`}
                               aria-current={
                                 playlistId === playlist.id ? 'page' : undefined
                               }

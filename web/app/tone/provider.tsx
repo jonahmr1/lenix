@@ -105,11 +105,13 @@ interface AppState {
 }
 
 const AppContext = createContext<{
+  basePath: string
   state: AppState
   setState: Dispatch<SetStateAction<AppState>>
 } | null>(null)
 
 export function AppProvider({
+  basePath,
   children,
   userId,
   cloudSession,
@@ -117,6 +119,7 @@ export function AppProvider({
   trackTiers,
   spotifyPlaylistUrl,
 }: {
+  basePath: string
   children: ReactNode
   cloudSession: unknown
   userId: string
@@ -433,7 +436,7 @@ export function AppProvider({
   if (!state.sidebarsRestored) return null
 
   return (
-    <AppContext.Provider value={{ state, setState }}>
+    <AppContext.Provider value={{ basePath, state, setState }}>
       <SidebarProvider
         className='h-dvh min-h-0 flex-col'
         keyboardShortcut={null}

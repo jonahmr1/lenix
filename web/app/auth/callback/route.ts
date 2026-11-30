@@ -1,3 +1,4 @@
+import { toneBasePath } from '@/lib/tone/routing'
 import { playlistPathSchema } from '@/lib/tone/validation'
 import { createClient } from '@/supabase/server'
 import { cookies } from 'next/headers'
@@ -15,14 +16,15 @@ export async function GET(request: Request) {
   const code = searchParams.get('code')
   const cookieStore = await cookies()
   const savedPath = cookieStore.get('tone_return_to')?.value
-  const returnTo = playlistPathSchema.safeParse(savedPath).data ?? '/tone'
+  const basePath = toneBasePath(forwardedHost)
+  const home = basePath || '/'
+  const returnTo = playlistPathSchema.safeParse(savedPath).data ?? home
   cookieStore.set('tone_return_to', '', { path: '/auth/callback', maxAge: 0 })
-  // if "next" is in param, use it as the redirect URL
-  let next = searchParams.get('next') ?? returnTo
-  if (!next.startsWith('/')) {
-    // if "next" is not a relative URL, use the default
-    next = '/tone'
-  }
+  const requested = searchParams.get('next') ?? returnTo
+  const playlist = playlistPathSchema.safeParse(requested).data
+  const next = playlist
+    ? `${basePath}/playlist/${playlist.split('/').at(-1)}`
+    : home
 
   if (code) {
     const supabase = createClient(cookieStore)
@@ -33,5 +35,5 @@ export async function GET(request: Request) {
   }
 
   // return the user to an error page with instructions
-  return NextResponse.redirect(`${origin}/tone?auth-code-error=sign_in`)
+  return NextResponse.redirect(`${origin}${home}?auth-code-error=sign_in`)
 }

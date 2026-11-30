@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { tonePublicUrl } from '@/lib/tone/routing'
 import { z } from 'zod'
 import type { Tables } from '@/supabase/types'
 import { ProjectPreview } from '@/components/portfolio/project-preview'
@@ -21,7 +22,7 @@ export function SelectedWork({
         <ProjectPreview
           key={project.href}
           name={project.name}
-          href={project.href}
+          href={tonePublicUrl(project.href)}
         >
           <div
             className={`mx-auto text-neutral-50 grid w-[calc(100%-48px)] max-w-[1120px] gap-3 min-[801px]:w-[calc(100%-96px)] min-[801px]:grid-cols-[21%_1fr] min-[801px]:gap-0`}
@@ -50,7 +51,7 @@ export function SelectedWork({
                   size='lg'
                   className='mt-4 bg-neutral-200! text-neutral-900 text-base min-[801px]:mt-0'
                 >
-                  <Link href={project.href}>Open app</Link>
+                  <Link href={tonePublicUrl(project.href)}>Open app</Link>
                 </Button>
               </article>
             </div>

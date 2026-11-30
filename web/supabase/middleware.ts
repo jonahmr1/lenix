@@ -2,13 +2,14 @@ import { createServerClient } from '@supabase/ssr'
 import { type NextRequest, NextResponse } from 'next/server'
 import { supabaseKey, supabaseUrl } from './common'
 
-export const createClient = async (request: NextRequest) => {
-  // Create an unmodified response
-  let supabaseResponse = NextResponse.next({
-    request: {
-      headers: request.headers,
-    },
-  })
+export const createClient = async (request: NextRequest, destination?: URL) => {
+  const createResponse = () =>
+    destination
+      ? NextResponse.rewrite(destination, {
+          request: { headers: request.headers },
+        })
+      : NextResponse.next({ request: { headers: request.headers } })
+  let supabaseResponse = createResponse()
 
   const supabase = createServerClient(supabaseUrl!, supabaseKey!, {
     cookies: {
@@ -19,9 +20,7 @@ export const createClient = async (request: NextRequest) => {
         cookiesToSet.forEach(({ name, value }) =>
           request.cookies.set(name, value)
         )
-        supabaseResponse = NextResponse.next({
-          request,
-        })
+        supabaseResponse = createResponse()
         cookiesToSet.forEach(({ name, value, options }) =>
           supabaseResponse.cookies.set(name, value, options)
         )

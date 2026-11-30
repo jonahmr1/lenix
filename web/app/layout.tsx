@@ -30,9 +30,9 @@ export const metadata: Metadata = {
   description: 'AI Engineer',
   metadataBase: new URL('https://lenix.dev'),
   openGraph: {
-    title: 'Discover more about the unique',
+    title: 'Lenix — AI Engineer',
     description:
-      'Step into a space shaped by curiosity and a different way of thinking.',
+      'Self-taught software engineer, focusing in AI engineering. Open to job opportunities and freelance projects.',
     url: 'https://lenix.dev/',
     siteName: 'Lenix',
     images: [
@@ -47,9 +47,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Discover more about the unique',
+    title: 'Lenix — AI Engineer',
     description:
-      'Step into a space shaped by curiosity and a different way of thinking.',
+      'Self-taught software engineer, focusing in AI engineering. Open to job opportunities and freelance projects.',
     images: ['https://lenix.dev/og.png'],
   },
 }

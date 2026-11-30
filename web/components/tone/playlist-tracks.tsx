@@ -30,7 +30,7 @@ export function PlaylistTracks({
   error?: string
 }) {
   const { playlistId } = useParams<{ playlistId: string }>()
-  const { state, setState } = useApp()
+  const { basePath, state, setState } = useApp()
   const playlist = state.playlists.find(playlist => playlist.id === playlistId)
 
   useEffect(() => {
@@ -106,7 +106,7 @@ export function PlaylistTracks({
   return (
     <div className='not-typeset flex flex-1 flex-col gap-6 p-4 md:p-6'>
       <Button asChild variant='ghost' size='icon' className='self-start'>
-        <Link href='/tone' aria-label='Back to home'>
+        <Link href={basePath || '/'} aria-label='Back to home'>
           <ArrowLeftIcon />
         </Link>
       </Button>

@@ -27,7 +27,7 @@ import {
 } from '@/lib/tone/spotify-actions'
 
 export function ImportSpotifySheet() {
-  const { state, setState } = useApp()
+  const { basePath, state, setState } = useApp()
   const result = state.spotifyImportResult
 
   return (
@@ -242,7 +242,7 @@ export function ImportSpotifySheet() {
           {result && 'playlist' in result ? (
             <Button asChild className='w-full'>
               <Link
-                href={`/tone/playlist/${result.playlist.id}`}
+                href={`${basePath}/playlist/${result.playlist.id}`}
                 onClick={() =>
                   setState(previous => ({
                     ...previous,

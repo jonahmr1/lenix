@@ -1,3 +1,4 @@
+import { tonePublicUrl } from '@/lib/tone/routing'
 import dayjs from 'dayjs'
 import { cn } from 'cn'
 import {
@@ -88,7 +89,7 @@ export function JourneyMilestone({
         >
           {milestone.sources[0] ? (
             <a
-              href={milestone.sources[0]}
+              href={tonePublicUrl(milestone.sources[0])}
               target='_blank'
               rel='noopener noreferrer'
               className='underline-offset-4 hover:underline'
@@ -129,7 +130,7 @@ export function JourneyMilestone({
 												<li key={achievement}>
 													{milestone.sources[i + 1] ? (
 														<a
-															href={milestone.sources[i + 1]}
+															href={tonePublicUrl(milestone.sources[i + 1])}
 															target='_blank'
 															rel='noopener noreferrer'
 														>
@@ -147,7 +148,7 @@ export function JourneyMilestone({
 										.map(source => (
 											<a
 												key={source}
-												href={source}
+												href={tonePublicUrl(source)}
 												target='_blank'
 												rel='noopener noreferrer'
 												className='block break-all'
