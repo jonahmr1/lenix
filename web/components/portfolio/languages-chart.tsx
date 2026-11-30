@@ -1,23 +1,20 @@
 'use client'
 
-import { useState } from 'react'
 import { Bar, BarChart, XAxis, YAxis } from 'recharts'
 import {
   ChartContainer,
-  ChartLegend,
-  ChartLegendContent,
   ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
 } from '@/components/ui/chart'
 import type { Language } from '@/lib/types'
+import { LanguagesList } from '@/components/portfolio/languages-list'
 
 export function LanguagesChart({
   languages,
 }: {
   languages: (Language & { color: string })[]
 }) {
-  const [legendPortal, setLegendPortal] = useState<HTMLDivElement | null>(null)
   const config = Object.fromEntries(
     languages.map((language, index) => [
       `language${index}`,
@@ -54,15 +51,6 @@ export function LanguagesChart({
             cursor={false}
             content={<ChartTooltipContent hideLabel />}
           />
-          {legendPortal && (
-            <ChartLegend
-              portal={legendPortal}
-              itemSorter={null}
-              content={
-                <ChartLegendContent className='block columns-2 gap-x-6 text-sm sm:columns-4 [&>div]:mb-2 [&>div]:break-inside-avoid' />
-              }
-            />
-          )}
           {languages.map((language, index) => (
             <Bar
               key={language.name}
@@ -75,7 +63,7 @@ export function LanguagesChart({
           ))}
         </BarChart>
       </ChartContainer>
-      <div ref={setLegendPortal} />
+      <LanguagesList languages={languages} />
     </div>
   )
 }

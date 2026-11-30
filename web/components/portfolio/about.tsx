@@ -38,7 +38,7 @@ export function About({
           {profile.interests.map(interest => (
             <li
               key={interest}
-              className='text-base min-[801px]:flex-1 min-[801px]:border-l min-[801px]:border-border min-[801px]:text-center min-[801px]:text-[1.1rem] min-[801px]:first:border-0 min-[801px]:first:text-left min-[801px]:last:text-right'
+              className='text-base min-[801px]:flex-1 min-[801px]:border-l min-[801px]:border-border min-[801px]:text-center min-[801px]:text-[1.1rem] min-[801px]:first:border-0'
             >
               {interest}
             </li>

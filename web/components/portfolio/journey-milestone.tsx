@@ -114,7 +114,7 @@ export function JourneyMilestone({
 							))}
 						</ul>
 					)}
-					{(milestone.achievements.length > 0 ||
+                    {(milestone.achievements.length > 0 ||
 						milestone.sources.length > milestone.achievements.length + 1) && (
 						<Accordion type='single' collapsible>
 							<AccordionItem value='details'>

@@ -4,7 +4,7 @@ import { CURRENT_USERNAME } from '@/lib/utils'
 
 export function Contact() {
   return (
-    <footer
+    <section
       id='contact'
       className='bg-[#082e26] bg-[radial-gradient(ellipse_at_15%_10%,#165849,transparent_75%)] pt-[30px] pb-9 text-white [--primary-foreground:#103e33] [--primary:#a0ffed] min-[801px]:pt-[38px] min-[801px]:pb-[46px]'
     >
@@ -41,6 +41,6 @@ export function Contact() {
           </a>
         </div>
       </div>
-    </footer>
+    </section>
   )
 }
