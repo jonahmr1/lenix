@@ -15,6 +15,8 @@ import { Player } from '@/components/tone/player'
 import { SidebarInset } from '@/components/ui/sidebar'
 
 export const metadata: Metadata = {
+	title: 'Tonelix — Music App',
+  alternates: { canonical: 'https://lenix.dev/tone' },
   manifest: '/tone/manifest.webmanifest',
   appleWebApp: { capable: true, title: 'Tonelix' },
   icons: { apple: '/icon.png' },
