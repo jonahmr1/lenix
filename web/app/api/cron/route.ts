@@ -3,7 +3,6 @@ import { supabaseUrl } from '@/supabase/common'
 import { Database } from '@/supabase/types'
 import { asserts } from '@lenix/lenix'
 import { createClient } from '@supabase/supabase-js'
-import { revalidateTag } from 'next/cache'
 
 export async function GET(request: Request) {
   const secret = process.env.CRON_SECRET
@@ -30,8 +29,6 @@ export async function GET(request: Request) {
     .upsert({ id: 1, data: stats, updated_at }, { onConflict: 'id' })
 
   if (error) throw error
-
-  revalidateTag('github-stats', 'max')
 
   return Response.json({ ok: true, updated_at })
 }

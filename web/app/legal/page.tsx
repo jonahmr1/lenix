@@ -6,7 +6,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion'
-import { cache } from '@/lib/cache'
+import { get } from '@/lib/data'
 import { entries } from '@lenix/lenix'
 
 export const metadata = {
@@ -15,7 +15,7 @@ export const metadata = {
 }
 
 export default async function Legal() {
-  const data = await cache.legal()
+  const data = await (await get()).legal()
 
   const legals = entries(Object.groupBy(data, item => item.type)).map(
     ([type, items]) => ({
