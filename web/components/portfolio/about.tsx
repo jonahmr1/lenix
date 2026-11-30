@@ -22,7 +22,7 @@ export function About({
         <Separator className='flex-1' />
       </div>
       <div className='pt-4 min-[801px]:pt-[22px]'>
-        <p className='text-[clamp(1.3rem,4.6vw,1.8rem)] leading-[1.35] tracking-[-.035em] min-[801px]:text-[clamp(1.45rem,3.3vw,2.35rem)] min-[801px]:leading-tight'>
+        <p className='text-[clamp(1.3rem,4.6vw,1.8rem)] leading-[1.65] tracking-[-.035em] min-[801px]:text-[clamp(1.45rem,3.3vw,2.35rem)] min-[801px]:leading-tight'>
           {profile.bio}
         </p>
         <p className='mt-4 text-base leading-normal tracking-[-.02em] min-[801px]:mt-[18px] min-[801px]:text-[1.05rem]'>

@@ -83,7 +83,7 @@ export function Hero({
       >
         <div className='min-w-0'>
           <h1
-            className={`${wordmark.className} text-[clamp(6.25rem,25vw,10rem)] leading-[.98] font-bold tracking-[-.05em] min-[801px]:text-[clamp(6rem,16.5vw,12.5rem)]`}
+            className={`${wordmark.className} text-[clamp(6.25rem,25vw,10rem)] leading-[.98] font-bold tracking-tight min-[801px]:text-[clamp(6rem,16.5vw,12.5rem)]`}
           >
             {profile.name}
           </h1>

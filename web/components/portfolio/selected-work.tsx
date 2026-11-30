@@ -24,7 +24,7 @@ export function SelectedWork({
           href={project.href}
         >
           <div
-            className={`mx-auto grid w-[calc(100%-48px)] max-w-[1120px] gap-3 min-[801px]:w-[calc(100%-96px)] min-[801px]:grid-cols-[21%_1fr] min-[801px]:gap-0`}
+            className={`mx-auto text-neutral-50 grid w-[calc(100%-48px)] max-w-[1120px] gap-3 min-[801px]:w-[calc(100%-96px)] min-[801px]:grid-cols-[21%_1fr] min-[801px]:gap-0`}
           >
             {index === 0 && (
               <h2
@@ -40,7 +40,7 @@ export function SelectedWork({
                   <h3 className='text-[2.75rem] leading-[1.05] font-[650] tracking-[-.055em] min-[801px]:text-[clamp(2.25rem,7vw,4.5rem)]'>
                     {project.name}
                   </h3>
-                  <p className='mt-2 max-w-[570px] text-base leading-[1.45] text-muted-foreground'>
+                  <p className='mt-2 max-w-[570px] text-base leading-[1.45] text-neutral-400'>
                     {project.description}
                   </p>
                 </div>
@@ -48,7 +48,7 @@ export function SelectedWork({
                   asChild
                   variant='outline'
                   size='lg'
-                  className='mt-4 bg-background text-base min-[801px]:mt-0 dark:bg-background'
+                  className='mt-4 bg-background text-neutral-900 text-base min-[801px]:mt-0 dark:bg-background'
                 >
                   <Link href={project.href}>Open app</Link>
                 </Button>

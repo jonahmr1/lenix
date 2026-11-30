@@ -41,26 +41,8 @@ async function GithubStats() {
         </p>
       )}
       <div className='mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4 text-sm text-muted-foreground'>
-        <p>
-          <span className='font-medium text-foreground'>
-            {number.format(stats.data.lines.added)}
-          </span>{' '}
-          lines added
-        </p>
-        <p>
-          <span className='font-medium text-foreground'>
-            {number.format(stats.data.lines.removed)}
-          </span>{' '}
-          lines removed
-        </p>
         <p className='min-[801px]:ml-auto'>
-          <a
-            className='underline underline-offset-4 hover:text-foreground'
-            href={`https://github.com/${CURRENT_USERNAME}`}
-          >
-            GitHub
-          </a>{' '}
-          · Updated{' '}
+          Updated{' '}
           <time dateTime={stats.updated_at}>
             {dayjs(stats.updated_at).fromNow()}
           </time>
