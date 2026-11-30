@@ -6,9 +6,11 @@ import { Hero } from '@/components/portfolio/hero'
 import { About } from '@/components/portfolio/about'
 import { Approach } from '@/components/portfolio/approach'
 import { SelectedWork } from '@/components/portfolio/selected-work'
+import { ServerRecipes } from '@/components/portfolio/server-recipes'
 import { JourneySection } from '@/components/portfolio/journey'
 import { GithubStatsSection } from '@/components/portfolio/github-stats'
 import { Contact } from '@/components/portfolio/contact'
+import { Footer } from '@/components/portfolio/footer'
 import { createAnon } from '@/supabase/common'
 
 const body = Geist({ subsets: ['latin'] })
@@ -41,9 +43,11 @@ async function Portfolio() {
       <About profile={profile} />
       <Approach approach={profile.approach} />
       <SelectedWork projects={profile.projects} />
+      <ServerRecipes />
       <JourneySection />
       <GithubStatsSection />
       <Contact />
+      <Footer />
     </>
   )
 }
