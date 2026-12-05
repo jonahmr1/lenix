@@ -27,12 +27,12 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: 'Lenix',
-  description: 'AI Engineer',
+  description: 'AI Product Engineer',
   metadataBase: new URL('https://lenix.dev'),
   openGraph: {
-    title: 'Lenix — AI Engineer',
+    title: 'Lenix — AI Product Engineer',
     description:
-      'Self-taught software engineer, focusing in AI engineering. Open to job opportunities and freelance projects.',
+      'Self-taught software engineer, focusing in AI Product engineering. Open to job opportunities and freelance projects.',
     url: 'https://lenix.dev/',
     siteName: 'Lenix',
     images: [
@@ -47,9 +47,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Lenix — AI Engineer',
+    title: 'Lenix — AI Product Engineer',
     description:
-      'Self-taught software engineer, focusing in AI engineering. Open to job opportunities and freelance projects.',
+      'Self-taught software engineer, focusing in AI Product engineering. Open to job opportunities and freelance projects.',
     images: ['https://lenix.dev/og.png'],
   },
 }

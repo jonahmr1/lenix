@@ -98,23 +98,6 @@ export function Hero({
           <p className='mt-4 max-w-[340px] text-base min-[801px]:mt-6 min-[801px]:max-w-none min-[801px]:text-[1.05rem]'>
             {profile.availability}
           </p>
-          <div className='mt-5 flex flex-wrap items-center gap-[26px] min-[801px]:gap-[30px]'>
-            <Button
-              size='lg'
-              asChild
-              className='h-auto min-h-11 px-6 py-[9px] text-base font-semibold min-[801px]:px-[26px]'
-            >
-              <Link href='/contact'>Get in touch</Link>
-            </Button>
-            <a
-              className='text-[1.05rem] text-foreground underline decoration-1 underline-offset-[7px] hover:decoration-2'
-              href='/resume.pdf'
-              target='_blank'
-              rel='noopener noreferrer'
-            >
-              Resume
-            </a>
-          </div>
         </div>
       </div>
     </header>
