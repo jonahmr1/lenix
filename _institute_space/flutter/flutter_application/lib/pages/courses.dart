@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application/constants.dart';
 import 'package:flutter_application/widgets/back.dart';
 
 class CoursesApp extends StatelessWidget {
@@ -9,7 +10,7 @@ class CoursesApp extends StatelessWidget {
     final List<String> products = ['bread', 'milk', 'eggs', 'tomato', 'coffee'];
     return Scaffold(
       appBar: AppBar(
-        title: const Text('List of courses'),
+        title: Text(routes['courses']?.label ?? 'ErrOR'),
         leading: const GoBack('/main'),
       ),
       body: ListView.builder(

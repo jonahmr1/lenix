@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application/constants.dart';
 import 'package:flutter_application/widgets/back.dart';
 
 class SettingsApp extends StatelessWidget {
@@ -8,7 +9,7 @@ class SettingsApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Settings'),
+        title: Text(routes['settings']?.label ?? 'ErrOR'),
         leading: const GoBack('/main'),
       ),
       body: Center(

@@ -34,7 +34,7 @@ class MainApp extends StatelessWidget {
                         alignment: Alignment.centerLeft,
                         child: Icon(Icons.logout),
                       ),
-                      Center(child: Text('Sign out')),
+                      Center(child: Text('Close App')),
                     ],
                   ),
                 ),
