@@ -48,7 +48,7 @@ class MyApp extends StatelessWidget {
         colorScheme: .fromSeed(seedColor: Colors.cyan),
         appBarTheme: const AppBarTheme(
           backgroundColor: Colors.cyan,
-          foregroundColor: Colors.black,
+          foregroundColor: Colors.white,
         )
       ),
       routerConfig: _router,
