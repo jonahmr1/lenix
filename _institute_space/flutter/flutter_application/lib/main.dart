@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application/constants.dart';
 import 'package:flutter_application/pages/main.dart';
 import 'package:go_router/go_router.dart';
 
@@ -11,6 +12,7 @@ final _router = GoRouter(
           const MyHomePage(title: 'Flutter Demo Home Page'),
     ),
     GoRoute(path: '/main', builder: (context, state) => const MainApp()),
+    ...routes.entries.map((entry) => GoRoute(path: '/${entry.key}', builder: (context, state) => entry.value.child)),
   ],
 );
 
@@ -25,6 +27,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
+      debugShowCheckedModeBanner: false,
       title: 'Flutter Demo',
       theme: ThemeData(
         // This is the theme of your application.
@@ -42,7 +45,7 @@ class MyApp extends StatelessWidget {
         //
         // This works for code too, not just values: Most code changes can be
         // tested with just a hot reload.
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: .fromSeed(seedColor: Colors.cyan),
       ),
       routerConfig: _router,
     );
