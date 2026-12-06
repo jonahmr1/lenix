@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/constants.dart';
-import 'package:flutter_application/pages/main.dart';
+import 'package:flutter_application/pages/home.dart';
 import 'package:go_router/go_router.dart';
-
 
 final _router = GoRouter(
   routes: [
@@ -11,8 +10,13 @@ final _router = GoRouter(
       builder: (context, state) =>
           const MyHomePage(title: 'Flutter Demo Home Page'),
     ),
-    GoRoute(path: '/main', builder: (context, state) => const MainApp()),
-    ...routes.entries.map((entry) => GoRoute(path: '/${entry.key}', builder: (context, state) => entry.value.child)),
+    GoRoute(path: '/main', builder: (context, state) => const Home()),
+    ...routes.entries.map(
+      (entry) => GoRoute(
+        path: '/${entry.key}',
+        builder: (context, state) => entry.value.child,
+      ),
+    ),
   ],
 );
 
@@ -49,7 +53,7 @@ class MyApp extends StatelessWidget {
         appBarTheme: const AppBarTheme(
           backgroundColor: Colors.cyan,
           foregroundColor: Colors.white,
-        )
+        ),
       ),
       routerConfig: _router,
     );

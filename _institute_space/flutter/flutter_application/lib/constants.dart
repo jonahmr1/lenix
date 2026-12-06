@@ -9,10 +9,6 @@ const user = (
 );
 
 const routes = {
-  'courses': (
-    label: 'Courses',
-    icon: Icons.menu_book_sharp,
-    child: CoursesApp(),
-  ),
-  'settings': (label: 'Settings', icon: Icons.settings, child: SettingsApp()),
+  'courses': (label: 'Courses', icon: Icons.menu_book_sharp, child: Courses()),
+  'settings': (label: 'Settings', icon: Icons.settings, child: Settings()),
 };

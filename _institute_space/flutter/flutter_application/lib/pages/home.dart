@@ -2,18 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application/widgets/drawer.dart';
 import 'package:go_router/go_router.dart';
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+class Home extends StatelessWidget {
+  const Home({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Modules')),
-      body: Center(
-        child: Text(
-          'This page will contain all the descriptions and guides of our modules',
-        ),
-      ),
+      appBar: AppBar(title: const Text('Home')),
+      body: Center(child: Text('Welcome to the Home Page')),
       drawer: Drawer(
         child: Column(
           children: [

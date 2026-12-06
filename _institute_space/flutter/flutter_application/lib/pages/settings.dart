@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application/constants.dart';
 import 'package:flutter_application/widgets/back.dart';
 
-class SettingsApp extends StatelessWidget {
-  const SettingsApp({ super.key });
+class Settings extends StatelessWidget {
+  const Settings({super.key});
 
   @override
   Widget build(BuildContext context) {
