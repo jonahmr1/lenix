@@ -36,6 +36,12 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
+    final lightColors = ColorScheme.fromSeed(seedColor: Colors.cyan);
+    final darkColors = ColorScheme.fromSeed(
+      seedColor: Colors.cyan,
+      brightness: Brightness.dark,
+    );
+
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       title: 'Flutter Demo',
@@ -55,12 +61,20 @@ class MyApp extends StatelessWidget {
         //
         // This works for code too, not just values: Most code changes can be
         // tested with just a hot reload.
-        colorScheme: .fromSeed(seedColor: Colors.cyan),
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Colors.cyan,
-          foregroundColor: Colors.white,
+        colorScheme: lightColors,
+        appBarTheme: AppBarTheme(
+          backgroundColor: lightColors.primaryContainer,
+          foregroundColor: lightColors.onPrimaryContainer,
         ),
       ),
+      darkTheme: ThemeData(
+        colorScheme: darkColors,
+        appBarTheme: AppBarTheme(
+          backgroundColor: darkColors.primaryContainer,
+          foregroundColor: darkColors.onPrimaryContainer,
+        ),
+      ),
+      themeMode: ThemeMode.system,
       routerConfig: _router,
     );
   }

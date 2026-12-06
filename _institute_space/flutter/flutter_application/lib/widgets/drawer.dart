@@ -8,15 +8,17 @@ class DrawerMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+
     return ListView(
       children: [
         UserAccountsDrawerHeader(
-          accountName: Text(user.name),
+          accountName: Text(user.name, style: TextStyle(color: colors.onPrimary)),
           accountEmail: Row(
             spacing: 4,
             children: [
-              Icon(Icons.mail, color: Colors.white),
-              Text(user.mail),
+              Icon(Icons.mail, color: colors.onPrimary),
+              Text(user.mail, style: TextStyle(color: colors.onPrimary)),
             ],
           ),
           currentAccountPicture: CircleAvatar(
@@ -31,7 +33,8 @@ class DrawerMenu extends StatelessWidget {
               ...routes.entries.map((route) => TextButton.icon(
                 style: TextButton.styleFrom(
                   alignment: Alignment.centerLeft,
-                  backgroundColor: route.key == this.route ? Theme.of(context).colorScheme.secondaryContainer : null
+                  backgroundColor: route.key == this.route ? colors.secondaryContainer : null,
+                  foregroundColor: route.key == this.route ? colors.onSecondaryContainer : null
                 ),
                 icon: Icon(route.value.icon),
                 label: Text(route.value.label),

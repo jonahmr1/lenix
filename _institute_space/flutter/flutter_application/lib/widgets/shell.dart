@@ -34,7 +34,7 @@ class Shell extends StatelessWidget {
                 child: ElevatedButton(
                   style: TextButton.styleFrom(
                     backgroundColor: Theme.of(context).colorScheme.errorContainer,
-                    foregroundColor: Theme.of(context).colorScheme.error,
+                    foregroundColor: Theme.of(context).colorScheme.onErrorContainer,
                   ),
                   onPressed: () => context.go('/'),
                   child: const Stack(
