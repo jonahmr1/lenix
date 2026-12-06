@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 List<int> notes = [12, 15, 8, 17, 10];
 List<String> fruits = ['Apple', 'Banana', 'Orange'];
+const backend = false;
 
 void A() {
   print(notes);
@@ -32,6 +33,10 @@ void C() {
 
 
 void main() {
+  if (backend) {
+    //
+    return;
+  }
   runApp(const MyApp());
 }
 

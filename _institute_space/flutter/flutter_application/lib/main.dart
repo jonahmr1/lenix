@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import 'pages/test.dart';
 
 final _router = GoRouter(
   routes: [
@@ -10,7 +9,7 @@ final _router = GoRouter(
       builder: (context, state) =>
           const MyHomePage(title: 'Flutter Demo Home Page'),
     ),
-    GoRoute(path: '/test', builder: (context, state) => const Test()),
+    GoRoute(path: '/main', builder: (context, state) => const MyApp()),
   ],
 );
 
@@ -124,8 +123,8 @@ class _MyHomePageState extends State<MyHomePage> {
               style: Theme.of(context).textTheme.headlineMedium,
             ),
             ElevatedButton(
-              onPressed: () => context.go('/test'),
-              child: const Text('Open Test'),
+              onPressed: () => context.go('/main'),
+              child: const Text('Open App'),
             ),
           ],
         ),
