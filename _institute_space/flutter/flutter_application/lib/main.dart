@@ -1,21 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application/constants.dart';
-import 'package:flutter_application/pages/home.dart';
+import 'package:flutter_application/widgets/shell.dart';
 import 'package:go_router/go_router.dart';
 
 final _router = GoRouter(
   routes: [
     GoRoute(
       path: '/',
-      builder: (context, state) =>
-          const MyHomePage(title: 'Flutter Demo Home Page'),
+      builder: (context, state) => const MyHomePage(title: 'Flutter Demo Home Page'),
     ),
-    GoRoute(path: '/main', builder: (context, state) => const Home()),
-    ...routes.entries.map(
-      (entry) => GoRoute(
-        path: '/${entry.key}',
-        builder: (context, state) => entry.value.child,
+    ShellRoute(
+      builder: (context, state, child) => Shell(
+        path: state.uri.pathSegments.first,
+        child: child,
       ),
+      routes: [
+        ...routes.entries.map(
+          (entry) => GoRoute(
+            path: '/${entry.key}',
+            builder: (context, state) => entry.value.child,
+          ),
+        ),
+      ],
     ),
   ],
 );
@@ -135,7 +141,7 @@ class _MyHomePageState extends State<MyHomePage> {
               style: Theme.of(context).textTheme.headlineMedium,
             ),
             ElevatedButton(
-              onPressed: () => context.go('/main'),
+              onPressed: () => context.go('/home'),
               child: const Text('Open App'),
             ),
           ],

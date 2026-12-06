@@ -3,7 +3,8 @@ import 'package:flutter_application/constants.dart';
 import 'package:go_router/go_router.dart';
 
 class DrawerMenu extends StatelessWidget {
-  const DrawerMenu({ super.key });
+  final String route;
+  const DrawerMenu(this.route, { super.key });
 
   @override
   Widget build(BuildContext context) {
@@ -29,11 +30,15 @@ class DrawerMenu extends StatelessWidget {
             children: [
               ...routes.entries.map((route) => TextButton.icon(
                 style: TextButton.styleFrom(
-                  alignment: Alignment.centerLeft
+                  alignment: Alignment.centerLeft,
+                  backgroundColor: route.key == this.route ? Theme.of(context).colorScheme.secondaryContainer : null
                 ),
                 icon: Icon(route.value.icon),
                 label: Text(route.value.label),
-                onPressed: () => context.go('/${route.key}'),
+                onPressed: () {
+                  Scaffold.of(context).closeDrawer();
+                  context.go('/${route.key}');
+                },
               ))
             ],
           ),

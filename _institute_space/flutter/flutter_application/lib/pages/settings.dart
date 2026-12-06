@@ -1,20 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application/constants.dart';
-import 'package:flutter_application/widgets/back.dart';
 
 class Settings extends StatelessWidget {
   const Settings({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(routes['settings']?.label ?? 'ErrOR'),
-        leading: const GoBack('/main'),
-      ),
-      body: Center(
-        child: Text('This page will contain the settings of the application'),
-      ),
+    return Center(
+      child: Text('This page will contain the settings of the application'),
     );
   }
 }
