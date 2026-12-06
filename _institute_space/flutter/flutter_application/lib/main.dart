@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application/pages/main.dart';
 import 'package:go_router/go_router.dart';
 
 
@@ -9,7 +10,7 @@ final _router = GoRouter(
       builder: (context, state) =>
           const MyHomePage(title: 'Flutter Demo Home Page'),
     ),
-    GoRoute(path: '/main', builder: (context, state) => const MyApp()),
+    GoRoute(path: '/main', builder: (context, state) => const MainApp()),
   ],
 );
 
