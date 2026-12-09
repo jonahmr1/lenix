@@ -15,9 +15,9 @@ import { createAnon } from '@/supabase/common'
 const body = Geist({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'Lenix — AI Engineer',
+  title: 'Lenix — AI Product Engineer',
   description:
-    'Self-taught AI Engineer. Open to job opportunities and freelance projects.',
+    'Self-taught AI Product Engineer. Open to job opportunities and freelance projects.',
   alternates: { canonical: 'https://lenix.dev' },
 }
 
