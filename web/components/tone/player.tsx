@@ -33,6 +33,7 @@ export function Player() {
     setState(previous => ({
       ...previous,
       lyricsOpen: !previous.lyricsOpen,
+      lyricsAutoOpen: !previous.lyricsOpen,
       playerExpanded: false,
     }))
 

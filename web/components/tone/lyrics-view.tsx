@@ -2,16 +2,9 @@
 
 import { useEffect, useRef, type ReactNode } from 'react'
 import { usePathname } from 'next/navigation'
-import { toast } from 'sonner'
 import { useApp } from '@/app/tone/provider'
 import { Button } from '@/components/ui/button'
 import { Spinner } from '@/components/ui/spinner'
-import {
-  Empty,
-  EmptyHeader,
-  EmptyTitle,
-  EmptyDescription,
-} from '@/components/ui/empty'
 import {
   MessageScrollerProvider,
   MessageScroller,
@@ -26,8 +19,18 @@ export function ToneInsetContent({ children }: { children: ReactNode }) {
   const { state, setState } = useApp()
   const pathname = usePathname()
   useEffect(() => {
-    setState(previous => ({ ...previous, lyricsOpen: false }))
+    setState(previous => ({
+      ...previous,
+      lyricsOpen: false,
+      lyricsAutoOpen: false,
+    }))
   }, [pathname, setState])
+  useEffect(() => {
+    setState(previous => ({
+      ...previous,
+      lyricsOpen: previous.lyricsAutoOpen && !!previous.currentTrack,
+    }))
+  }, [state.currentTrack?.id, setState])
   return (
     <>
       <div
@@ -39,7 +42,7 @@ export function ToneInsetContent({ children }: { children: ReactNode }) {
       >
         {children}
       </div>
-      {state.lyricsOpen && (
+      {state.lyricsOpen && state.currentTrack && (
         <MessageScrollerProvider
           autoScroll={false}
           defaultScrollPosition='start'
@@ -82,7 +85,12 @@ function LyricsView() {
           { signal: controller.signal }
         )
         const result = (await response.json()) as Lyrics & { error?: string }
-        if (!response.ok)
+        if (
+          !response.ok ||
+          result.instrumental ||
+          (!result.lines.some(line => line.text.trim()) &&
+            !result.plain?.trim())
+        )
           throw new Error(result.error || 'Couldn’t load lyrics.')
         if (!controller.signal.aborted)
           setState(previous =>
@@ -98,14 +106,11 @@ function LyricsView() {
                 }
               : previous
           )
-      } catch (error) {
+      } catch {
         if (controller.signal.aborted) return
-        toast.error(
-          error instanceof Error ? error.message : 'Couldn’t load lyrics.'
-        )
         setState(previous =>
-          previous.lyrics?.id === track.id
-            ? { ...previous, lyrics: { ...previous.lyrics, status: 'error' } }
+          previous.currentTrack?.id === track.id
+            ? { ...previous, lyricsOpen: false, lyrics: null }
             : previous
         )
       }
@@ -149,31 +154,13 @@ function LyricsView() {
       <header className='flex shrink-0 items-center gap-3 p-4 md:p-6'>
         <h1 className='text-sm text-muted-foreground'>Lyrics</h1>
       </header>
-      {!track ? (
-        <Empty>
-          <EmptyHeader>
-            <EmptyTitle>Nothing playing</EmptyTitle>
-            <EmptyDescription>Play a track to see its lyrics.</EmptyDescription>
-          </EmptyHeader>
-        </Empty>
-      ) : !lyrics || lyrics.status === 'loading' ? (
+      {!lyrics || lyrics.status === 'loading' ? (
         <div
           role='status'
           aria-label='Loading lyrics'
           className='flex flex-1 items-center justify-center'
         >
           <Spinner />
-        </div>
-      ) : lyrics.status === 'error' ? (
-        <div className='flex flex-1 items-center justify-center'>
-          <Button
-            variant='outline'
-            onClick={() =>
-              setState(previous => ({ ...previous, lyricsOpen: false }))
-            }
-          >
-            Back to music
-          </Button>
         </div>
       ) : lyrics.lines.length ? (
         <>
@@ -256,7 +243,7 @@ function LyricsView() {
             )}
           </div>
         </>
-      ) : lyrics.plain ? (
+      ) : (
         <div className='min-h-0 flex-1 scroll-fade overflow-y-auto px-6 pb-8'>
           <p className='mb-6 text-center text-xs text-muted-foreground'>
             Timing unavailable
@@ -265,31 +252,17 @@ function LyricsView() {
             {lyrics.plain}
           </p>
         </div>
-      ) : (
-        <Empty>
-          <EmptyHeader>
-            <EmptyTitle>
-              {lyrics.instrumental ? 'Instrumental' : 'No lyrics found'}
-            </EmptyTitle>
-            <EmptyDescription>
-              {lyrics.instrumental
-                ? 'This track has no lyrics.'
-                : 'Lyrics aren’t available for this track yet.'}
-            </EmptyDescription>
-          </EmptyHeader>
-        </Empty>
       )}
-      {lyrics?.status === 'ready' &&
-        (lyrics.lines.length > 0 || lyrics.plain) && (
-          <a
-            href='https://lrclib.net'
-            target='_blank'
-            rel='noreferrer'
-            className='shrink-0 pb-3 text-center text-xs text-muted-foreground hover:underline'
-          >
-            Lyrics from LRCLIB
-          </a>
-        )}
+      {lyrics?.status === 'ready' && (
+        <a
+          href='https://lrclib.net'
+          target='_blank'
+          rel='noreferrer'
+          className='shrink-0 pb-3 text-center text-xs text-muted-foreground hover:underline'
+        >
+          Lyrics from LRCLIB
+        </a>
+      )}
     </section>
   )
 }
