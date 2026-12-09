@@ -21,7 +21,7 @@ export function SearchForm() {
   const { state, setState } = useApp()
   const searchInput = useRef<HTMLInputElement>(null)
   const { isMobile } = useSidebar()
-  useHotkeys('ctrl+k', () => searchInput.current?.focus(), {
+  useHotkeys('shift+k', () => searchInput.current?.focus(), {
     preventDefault: true,
     enableOnFormTags: true,
     enableOnContentEditable: true,
@@ -114,7 +114,7 @@ export function SearchForm() {
         <InputGroupAddon align='inline-end' className='gap-2'>
           {!isMobile && (
             <KbdGroup>
-              <Kbd>Ctrl</Kbd>
+              <Kbd>Shift</Kbd>
               <Kbd>K</Kbd>
             </KbdGroup>
           )}
