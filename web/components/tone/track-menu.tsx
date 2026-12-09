@@ -254,7 +254,7 @@ export function TrackMenu({
                 }
               }}
             >
-              Remove from playlist
+              Remove from current playlist
             </MenuItem>
           </>
         )}
