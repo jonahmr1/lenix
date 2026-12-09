@@ -2,6 +2,13 @@ import { toast } from 'sonner'
 import { useEffect } from 'react'
 import { useApp } from '@/app/tone/provider'
 import { DrawerTitle } from '@/components/ui/drawer'
+import { ShimmeringText } from '@/components/ncdai/shimmering-text'
+import {
+  SlideToUnlock,
+  SlideToUnlockHandle,
+  SlideToUnlockText,
+  SlideToUnlockTrack,
+} from '@/components/ncdai/slide-to-unlock'
 export function PocketMode() {
   const { state, setState } = useApp()
   useEffect(() => {
@@ -56,31 +63,30 @@ export function PocketMode() {
           }}
         />
       ) : (
-        <label className='absolute bottom-1/4 grid w-2/3 max-w-72 gap-4 text-center'>
-          Slide to unlock
-          <input
-            type='range'
-            min='0'
-            max='100'
-            defaultValue='0'
-            className='h-14 w-full touch-none appearance-none rounded-full bg-white/20 px-1.5 [&::-moz-range-thumb]:size-11 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-white [&::-webkit-slider-thumb]:size-11 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white'
-            onPointerDown={event => {
-              const box = event.currentTarget.getBoundingClientRect()
-              if (event.clientX - box.left > 56) event.preventDefault()
-            }}
-            onPointerUp={event => {
-              const unlocked = Number(event.currentTarget.value) >= 98
-              setState(previous => ({
-                ...previous,
-                pocketMode: unlocked ? null : 'locked',
-              }))
-            }}
-            onKeyUp={event => {
-              if (Number(event.currentTarget.value) === 100)
-                setState(previous => ({ ...previous, pocketMode: null }))
-            }}
-          />
-        </label>
+        <SlideToUnlock
+          className='dark absolute bottom-1/4 w-2/3 max-w-72 rounded-full'
+          onUnlock={() =>
+            setState(previous => ({ ...previous, pocketMode: null }))
+          }
+        >
+          <SlideToUnlockTrack>
+            <SlideToUnlockText>
+              <ShimmeringText text='Slide to unlock' />
+            </SlideToUnlockText>
+            <SlideToUnlockHandle
+              role='button'
+              tabIndex={0}
+              aria-label='Unlock pocket mode'
+							className='rounded-full'
+              onKeyDown={event => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault()
+                  setState(previous => ({ ...previous, pocketMode: null }))
+                }
+              }}
+            />
+          </SlideToUnlockTrack>
+        </SlideToUnlock>
       )}
     </div>
   )
