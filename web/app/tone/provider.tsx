@@ -50,6 +50,7 @@ const playbackSchema = z.object({
 interface AppState {
   lyricsOpen: boolean
   lyricsAutoOpen: boolean
+  lyricsNotifyOnFailure: boolean
   lyrics:
     | (Lyrics & {
         id: string
@@ -136,6 +137,7 @@ export function AppProvider({
   const [state, setState] = useState<AppState>({
     lyricsOpen: false,
     lyricsAutoOpen: false,
+    lyricsNotifyOnFailure: false,
     lyrics: null,
     history: null,
     pendingPlaylistPlay: null,

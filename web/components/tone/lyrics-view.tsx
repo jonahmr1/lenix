@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from 'react'
 import { usePathname } from 'next/navigation'
+import { toast } from 'sonner'
 import { useApp } from '@/app/tone/provider'
 import { Button } from '@/components/ui/button'
 import { Spinner } from '@/components/ui/spinner'
@@ -23,12 +24,14 @@ export function ToneInsetContent({ children }: { children: ReactNode }) {
       ...previous,
       lyricsOpen: false,
       lyricsAutoOpen: false,
+      lyricsNotifyOnFailure: false,
     }))
   }, [pathname, setState])
   useEffect(() => {
     setState(previous => ({
       ...previous,
       lyricsOpen: previous.lyricsAutoOpen && !!previous.currentTrack,
+      lyricsNotifyOnFailure: false,
     }))
   }, [state.currentTrack?.id, setState])
   return (
@@ -85,13 +88,15 @@ function LyricsView() {
           { signal: controller.signal }
         )
         const result = (await response.json()) as Lyrics & { error?: string }
-        if (
-          !response.ok ||
-          result.instrumental ||
-          (!result.lines.some(line => line.text.trim()) &&
-            !result.plain?.trim())
-        )
+        if (!response.ok)
           throw new Error(result.error || 'Couldn’t load lyrics.')
+        if (result.instrumental)
+          throw new Error('This track is marked as instrumental.')
+        if (
+          !result.lines.some(line => line.text.trim()) &&
+          !result.plain?.trim()
+        )
+          throw new Error('No lyrics found for this track.')
         if (!controller.signal.aborted)
           setState(previous =>
             previous.currentTrack?.id === track.id
@@ -106,8 +111,14 @@ function LyricsView() {
                 }
               : previous
           )
-      } catch {
+      } catch (error) {
         if (controller.signal.aborted) return
+        if (state.lyricsNotifyOnFailure)
+          toast.error(
+            error instanceof Error
+              ? error.message
+              : 'Couldn’t load lyrics. Please try again.'
+          )
         setState(previous =>
           previous.currentTrack?.id === track.id
             ? { ...previous, lyricsOpen: false, lyrics: null }
@@ -116,7 +127,14 @@ function LyricsView() {
       }
     })()
     return () => controller.abort()
-  }, [track?.id, track?.title, track?.channel, duration, setState])
+  }, [
+    track?.id,
+    track?.title,
+    track?.channel,
+    duration,
+    state.lyricsNotifyOnFailure,
+    setState,
+  ])
   let active = -1
   lyrics?.lines.forEach((line, index) => {
     if (line.time <= state.playback.time) active = index

@@ -34,6 +34,7 @@ export function Player() {
       ...previous,
       lyricsOpen: !previous.lyricsOpen,
       lyricsAutoOpen: !previous.lyricsOpen,
+      lyricsNotifyOnFailure: !previous.lyricsOpen,
       playerExpanded: false,
     }))
 
@@ -82,7 +83,16 @@ export function Player() {
       dismissible={!pocketActive}
       open={state.playerExpanded}
       onOpenChange={playerExpanded =>
-        !pocketActive && setState(previous => ({ ...previous, playerExpanded }))
+        !pocketActive &&
+        setState(previous => ({
+          ...previous,
+          playerExpanded,
+          ...(playerExpanded && {
+            lyricsOpen: false,
+            lyricsAutoOpen: false,
+            lyricsNotifyOnFailure: false,
+          }),
+        }))
       }
     >
       {isMobile ? (
