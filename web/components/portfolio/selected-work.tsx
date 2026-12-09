@@ -30,7 +30,7 @@ export function SelectedWork({
             {index === 0 && (
               <h2
                 id='work-title'
-                className='w-fit self-start rounded-md px-3 py-2 text-base font-[650] tracking-[-.035em] min-[801px]:text-lg'
+                className='w-fit self-start rounded-md px-3 py-2 text-base font-[650] tracking-[-.035em] text-shadow-md text-shadow-black/60 min-[801px]:text-lg'
               >
                 Selected work
               </h2>
