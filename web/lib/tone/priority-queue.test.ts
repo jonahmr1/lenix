@@ -6,6 +6,7 @@ import {
   moveTrackTier,
   normalizeTiers,
   getPlaylistTiers,
+  removeFromQueue,
 } from './priority-queue'
 
 const tracks = ['a', 'b', 'c'].map(id => ({
@@ -74,7 +75,7 @@ const state = {
   queueIndex: 2,
   queuePlaylistId: 'p',
   repeatQueue: true,
-  trackTiers: {},
+  queueTiers: {},
 }
 
 test('stops at the end when repeat is off', () => {
@@ -104,4 +105,64 @@ test('resolves only the selected playlist’s tiers and defaults missing tracks'
     { a: 3, b: 2, c: 1 }
   )
   deepStrictEqual(getPlaylistTiers([], null, { 'p:a': 4 }), {})
+})
+
+test('repeat uses playback priorities after the playlist changes', () => {
+  const edited = {
+    ...state,
+    queueTiers: { 'p:a': 1, 'p:b': 2, 'p:c': 3 },
+    trackTiers: { 'p:a': 3, 'p:b': 2, 'p:c': 1, 'p:new': 1 },
+    playlists: [{ id: 'p', tracks: ['b', 'c', 'new'] }],
+  }
+  const next = advancePriorityQueue(edited)
+  deepStrictEqual(next?.queue, state.nextQueue)
+  deepStrictEqual(
+    next?.nextQueue.map(track => track.id),
+    ['a', 'a', 'a', 'b', 'b', 'c']
+  )
+})
+
+test('removing a track also prevents played copies returning when repeat is enabled', () => {
+  const playing = {
+    ...state,
+    queue: [tracks[0], tracks[1], tracks[0], tracks[2]],
+    queueIndex: 1,
+  }
+  const removed = removeFromQueue(playing, 'a')
+  deepStrictEqual(removed.queue, [tracks[1], tracks[2]])
+  deepStrictEqual(removed.queueIndex, 0)
+  deepStrictEqual(removed.nextQueue, [tracks[2], tracks[1]])
+  deepStrictEqual(
+    advancePriorityQueue({ ...playing, ...removed })?.currentTrack,
+    tracks[2]
+  )
+  deepStrictEqual(
+    createPriorityQueue(removed.queue, 'p', playing.queueTiers)
+      .map(track => track.id)
+      .sort(),
+    ['b', 'c']
+  )
+  deepStrictEqual(playing.queue.length, 4)
+})
+
+test('removing a later copy of the current track keeps the next track reachable', () => {
+  const playing = {
+    ...state,
+    queue: [tracks[0], tracks[1], tracks[1], tracks[2]],
+    queueIndex: 1,
+  }
+  const removed = removeFromQueue(playing, 'b')
+  deepStrictEqual(removed.queueIndex, 0)
+  deepStrictEqual(
+    advancePriorityQueue({ ...playing, ...removed })?.currentTrack,
+    tracks[2]
+  )
+  deepStrictEqual(
+    removeFromQueue({ queue: [tracks[0]], nextQueue: [], queueIndex: 0 }, 'a'),
+    {
+      queue: [],
+      nextQueue: [],
+      queueIndex: -1,
+    }
+  )
 })

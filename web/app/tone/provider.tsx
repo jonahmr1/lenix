@@ -34,6 +34,7 @@ const sessionSchema = z.object({
   nextQueue: z.array(track),
   queueIndex: z.int(),
   queuePlaylistId: z.string().nullable(),
+  queueTiers: z.record(z.string(), z.number()).optional(),
   repeatTrack: z.boolean(),
   repeatQueue: z.boolean(),
 })
@@ -74,6 +75,7 @@ interface AppState {
   queue: SearchTrack[]
   queueIndex: number
   queuePlaylistId: string | null
+  queueTiers: Record<string, PriorityTier>
   repeatQueue: boolean
   repeatTrack: boolean
   searchQuery: string
@@ -152,6 +154,7 @@ export function AppProvider({
     nextQueue: [],
     queueIndex: -1,
     queuePlaylistId: null,
+    queueTiers: {},
     repeatQueue: false,
     repeatTrack: false,
     searchQuery: '',
@@ -210,6 +213,7 @@ export function AppProvider({
     setState(previous => ({
       ...previous,
       ...(remote ?? session),
+      queueTiers: (remote ?? session)?.queueTiers ?? previous.trackTiers,
       playback: {
         ...previous.playback,
         volume: saved?.volume ?? 100,
@@ -263,6 +267,7 @@ export function AppProvider({
     nextQueue,
     queueIndex,
     queuePlaylistId,
+    queueTiers,
     repeatTrack,
     repeatQueue,
     sidebarsRestored,
@@ -278,6 +283,7 @@ export function AppProvider({
           nextQueue,
           queueIndex,
           queuePlaylistId,
+          queueTiers,
           repeatTrack,
           repeatQueue,
         })
@@ -291,6 +297,7 @@ export function AppProvider({
     nextQueue,
     queueIndex,
     queuePlaylistId,
+    queueTiers,
     repeatTrack,
     repeatQueue,
   ])
@@ -307,6 +314,7 @@ export function AppProvider({
       nextQueue,
       queueIndex,
       queuePlaylistId,
+      queueTiers,
       repeatQueue,
       repeatTrack,
       time,
@@ -357,6 +365,7 @@ export function AppProvider({
     nextQueue,
     queueIndex,
     queuePlaylistId,
+    queueTiers,
     repeatQueue,
     repeatTrack,
     time,

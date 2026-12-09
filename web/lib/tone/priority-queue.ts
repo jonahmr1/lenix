@@ -75,7 +75,7 @@ export function advancePriorityQueue(
     queueIndex: number
     queuePlaylistId: string | null
     repeatQueue: boolean
-    trackTiers: Record<string, number>
+    queueTiers: Record<string, number>
   },
   excluded: ReadonlySet<string> = new Set()
 ) {
@@ -99,8 +99,26 @@ export function advancePriorityQueue(
       ? createPriorityQueue(
           queue,
           state.queuePlaylistId ?? '',
-          state.trackTiers
+          state.queueTiers
         )
       : state.nextQueue,
+  }
+}
+
+export function removeFromQueue(
+  state: {
+    queue: SearchTrack[]
+    nextQueue: SearchTrack[]
+    queueIndex: number
+  },
+  trackId: string
+) {
+  return {
+    queue: state.queue.filter(track => track.id !== trackId),
+    nextQueue: state.nextQueue.filter(track => track.id !== trackId),
+    queueIndex:
+      state.queue
+        .slice(0, state.queueIndex + 1)
+        .filter(track => track.id !== trackId).length - 1,
   }
 }

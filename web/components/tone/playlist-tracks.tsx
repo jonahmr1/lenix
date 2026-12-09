@@ -50,11 +50,13 @@ export function PlaylistTracks({
 
   const playPlaylist = useCallback(() => {
     if (!playlist || !visibleTracks.length) return
-    const queue = createPriorityQueue(
-      visibleTracks,
-      playlist.id,
-      state.trackTiers
+    const queueTiers = Object.fromEntries(
+      visibleTracks.map(track => {
+        const key = `${playlist.id}:${track.id}`
+        return [key, state.trackTiers[key] ?? 1]
+      })
     )
+    const queue = createPriorityQueue(visibleTracks, playlist.id, queueTiers)
     state.player?.loadVideoById(queue[0].id)
     setState(previous => ({
       ...previous,
@@ -64,10 +66,11 @@ export function PlaylistTracks({
       ],
       queue,
       nextQueue: previous.repeatQueue
-        ? createPriorityQueue(visibleTracks, playlist.id, previous.trackTiers)
+        ? createPriorityQueue(visibleTracks, playlist.id, queueTiers)
         : [],
       queueIndex: 0,
       queuePlaylistId: playlist.id,
+      queueTiers,
       currentTrack: queue[0],
       pendingSearchPlay: null,
       pendingPlaylistPlay: null,

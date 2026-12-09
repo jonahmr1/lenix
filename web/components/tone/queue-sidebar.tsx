@@ -1,6 +1,6 @@
 'use client'
 
-import { getPlaylistTiers } from '@/lib/tone/priority-queue'
+import { getPlaylistTiers, removeFromQueue } from '@/lib/tone/priority-queue'
 import { useApp } from '@/app/tone/provider'
 import { useMemo } from 'react'
 import {
@@ -35,9 +35,9 @@ export function QueueSidebar() {
       getPlaylistTiers(
         state.queue.map(track => track.id),
         state.queuePlaylistId,
-        state.trackTiers
+        state.queueTiers
       ),
-    [state.queue, state.queuePlaylistId, state.trackTiers]
+    [state.queue, state.queuePlaylistId, state.queueTiers]
   )
   const showTiers = new Set(Object.values(tiers)).size > 1
   const upcomingTracks = useMemo(() => {
@@ -107,13 +107,7 @@ export function QueueSidebar() {
             onRemoveFromQueue={() =>
               setState(previous => ({
                 ...previous,
-                queue: previous.queue.filter(
-                  (item, index) =>
-                    index <= previous.queueIndex || item.id !== track.id
-                ),
-                nextQueue: previous.nextQueue.filter(
-                  item => item.id !== track.id
-                ),
+                ...removeFromQueue(previous, track.id),
               }))
             }
           >

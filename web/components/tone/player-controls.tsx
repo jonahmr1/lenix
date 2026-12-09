@@ -75,7 +75,7 @@ export function PlayerControls() {
               : createPriorityQueue(
                   previous.queue,
                   previous.queuePlaylistId ?? '',
-                  previous.trackTiers
+                  previous.queueTiers
                 ),
           }))
         }
