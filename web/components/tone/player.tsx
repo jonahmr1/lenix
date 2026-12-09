@@ -18,7 +18,7 @@ import {
   MusicNotesIcon,
   ArticleIcon,
   XIcon,
-	DotsThreeOutlineIcon,
+  DotsThreeOutlineIcon,
 } from '@phosphor-icons/react'
 import { PlayButton, PlayerControls } from './player-controls'
 import { VolumeControls, Timeline } from './player-sliders'

@@ -41,7 +41,7 @@ async function GithubStats() {
         </p>
       )}
       <div className='mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4 text-sm text-muted-foreground'>
-				<p>Since 2023</p>
+        <p>Since 2023</p>
         <p className='min-[801px]:ml-auto'>
           Updated{' '}
           <time dateTime={stats.updated_at}>

@@ -49,7 +49,6 @@ export const fetchGithubStats = async () => {
     langs = Array.from(merged, ([name, bytes]) => ({ name, bytes })).sort(
       (a, b) => b.bytes - a.bytes
     )
-
   } catch (err) {
     raise(err)
   }

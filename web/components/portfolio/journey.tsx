@@ -7,7 +7,7 @@ import { get } from '@/lib/data'
 
 async function Journey() {
   const milestones = await (await get()).journey()
-	
+
   return (
     <Timeline value={-1}>
       {milestones.map((milestone, index) => (
