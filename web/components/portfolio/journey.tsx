@@ -6,20 +6,8 @@ import { JourneyMilestone } from '@/components/portfolio/journey-milestone'
 import { get } from '@/lib/data'
 
 async function Journey() {
-  const milestones = [
-    {
-      id: 0,
-      date: '2023',
-      title: 'Started coding',
-      status: 'success' as const,
-      description: '',
-      tech: [],
-      achievements: [],
-      sources: [],
-    },
-    ...(await (await get()).journey()),
-  ]
-
+  const milestones = await (await get()).journey()
+	
   return (
     <Timeline value={-1}>
       {milestones.map((milestone, index) => (
