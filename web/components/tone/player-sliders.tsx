@@ -14,12 +14,12 @@ function timestamp(seconds: number) {
   const value = Math.max(0, Math.floor(seconds))
   return `${Math.floor(value / 60)}:${String(value % 60).padStart(2, '0')}`
 }
-export function Timeline() {
+export function Timeline({ className = 'w-3/4' }: { className?: string }) {
   const { state, setState } = useApp()
   const { player, playback } = state
   return (
     <div
-      className={`${state.playerExpanded ? 'grid grid-cols-2' : 'flex items-center'} gap-2 text-xs text-muted-foreground tabular-nums`}
+      className={`${state.playerExpanded ? 'grid grid-cols-2' : 'flex items-center'} mx-auto gap-2 text-xs text-muted-foreground tabular-nums ${className}`}
     >
       <span>{timestamp(playback.time)}</span>
       <Slider

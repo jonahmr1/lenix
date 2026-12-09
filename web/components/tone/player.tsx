@@ -14,11 +14,11 @@ import {
   DrawerDescription,
 } from '@/components/ui/drawer'
 import {
-  DotsThreeIcon,
   LockSimpleIcon,
   MusicNotesIcon,
   ArticleIcon,
   XIcon,
+	DotsThreeOutlineIcon,
 } from '@phosphor-icons/react'
 import { PlayButton, PlayerControls } from './player-controls'
 import { VolumeControls, Timeline } from './player-sliders'
@@ -56,7 +56,7 @@ export function Player() {
         className='shrink-0'
         aria-label='Track options'
       >
-        <DotsThreeIcon />
+        <DotsThreeOutlineIcon weight='bold' />
       </Button>
     </TrackMenu>
   )
@@ -147,11 +147,11 @@ export function Player() {
             </div>
             {trackMenuButton}
           </div>
-          <div className='flex min-w-0 flex-[2] flex-col gap-2'>
+          <div className='flex w-3/8 min-w-0 shrink-0 flex-col gap-2'>
             <PlayerControls />
-            <Timeline />
+            <Timeline className='w-full' />
           </div>
-          <div className='flex flex-1 items-center justify-end gap-3'>
+          <div className='flex min-w-0 flex-1 items-center justify-end gap-3'>
             {lyricsButton}
             <VolumeControls />
           </div>
