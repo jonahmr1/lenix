@@ -53,7 +53,7 @@ export function SelectedWork({
                   asChild
                   variant='outline'
                   size='lg'
-                  className='mt-4 bg-neutral-200! text-base text-neutral-900 min-[801px]:mt-0'
+                  className='mt-4 bg-neutral-200! text-base text-neutral-900 shadow-md text-shadow-none min-[801px]:mt-0'
                 >
                   <Link href={tonePublicUrl(project.href)}>Open app</Link>
                 </Button>
