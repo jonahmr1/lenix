@@ -20,7 +20,7 @@ export function SelectedWork({
     <section
       id='work'
       aria-labelledby='work-title'
-      className='text-shadow-md text-shadow-black/60'
+      className='text-shadow-black/60 text-shadow-md'
     >
       {projects.map((project, index) => (
         <ProjectPreview

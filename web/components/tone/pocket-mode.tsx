@@ -77,7 +77,7 @@ export function PocketMode() {
               role='button'
               tabIndex={0}
               aria-label='Unlock pocket mode'
-							className='rounded-full'
+              className='rounded-full'
               onKeyDown={event => {
                 if (event.key === 'Enter' || event.key === ' ') {
                   event.preventDefault()
